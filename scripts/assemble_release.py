@@ -99,9 +99,31 @@ def write_configs(cfg_dir: Path) -> None:
     )
 
 
+PUBLISHED_SEED42_CKPTS = [
+    "resnet50_matched_seed42.pth",
+    "ablation_a_seed42.pth",
+    "ablation_b_seed42.pth",
+    "cnn_vit_seed42.pth",
+    "deit_small_seed42.pth",
+    "resnet18_seed42.pth",
+    "resnet50_last_seed42.pth",
+    "efficientnet_b0_seed42.pth",
+    "rf_hog_seed42.pkl",
+]
+
+
 def build_checkpoints_manifest(ckpt_dir_out: Path) -> int:
     ckpt_dir_out.mkdir(parents=True, exist_ok=True)
-    lines = ["# SHA-256 Checksums for Trained Model Checkpoints (Zenodo Artifact)\n"]
+    pub_out = ckpt_dir_out / "protocol_o"
+    if pub_out.exists():
+        shutil.rmtree(pub_out)
+    pub_out.mkdir(parents=True, exist_ok=True)
+    for fname in PUBLISHED_SEED42_CKPTS:
+        src = CKPT_ROOT / "protocol_o" / fname
+        if src.exists():
+            shutil.copy2(src, pub_out / fname)
+
+    lines = ["# SHA-256 Checksums for Trained Model Checkpoints (128 Total Artifacts)\n"]
     lines.append("# Format: <sha256>  <size_bytes>  <relative_path>\n")
     entries = []
     for f in sorted(CKPT_ROOT.rglob("*")):
@@ -114,14 +136,16 @@ def build_checkpoints_manifest(ckpt_dir_out: Path) -> int:
     (ckpt_dir_out / "SHA256SUMS.txt").write_text("".join(lines), encoding="utf-8")
 
     readme = (
-        "# Model Checkpoints Archive (SHA-256 Registry)\n\n"
-        f"Total binary checkpoint size across all protocols and 5 seeds is "
-        f"{sum(e[1] for e in entries) / (1024**3):.2f} GiB ({len(entries)} files), exceeding standard Git repository limits.\n"
-        "All training/evaluation scripts, split manifests, per-image prediction CSVs, statistical summaries, and checksums "
-        "are hosted publicly on GitHub; full binary `.pth`/`.joblib` weights can be requested from the corresponding author "
-        "or verified locally against `SHA256SUMS.txt`:\n\n"
+        "# Model Checkpoints Archive (Direct Seed-42 Weights + SHA-256 Registry)\n\n"
+        "The nine Protocol O Seed-42 checkpoints under 100 MiB are hosted directly in `checkpoints/protocol_o/` on GitHub "
+        "(`resnet50_matched_seed42.pth`, `ablation_a_seed42.pth`, `ablation_b_seed42.pth`, `cnn_vit_seed42.pth`, "
+        "`deit_small_seed42.pth`, `resnet18_seed42.pth`, `resnet50_last_seed42.pth`, `efficientnet_b0_seed42.pth`, and "
+        "`rf_hog_seed42.pkl`) for immediate verification and inference.\n\n"
+        f"Across all protocols and five seeds, the complete archive comprises {len(entries)} binary files totaling "
+        f"{sum(e[1] for e in entries) / (1024**3):.2f} GiB. Files exceeding GitHub's 100 MiB object limit (`vgg16_seed42.pth` "
+        "at 512.21 MiB, `svm_hog_seed42.pkl` at 200.41 MiB, `custom_cnn_seed42.pth` at 196.37 MiB) and the remaining seeds/protocols "
+        "are SHA-256 indexed in [`SHA256SUMS.txt`](SHA256SUMS.txt) and available from the corresponding author upon request.\n\n"
         "- GitHub Repository: https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark\n"
-        "- Verify checkpoints against [`SHA256SUMS.txt`](SHA256SUMS.txt).\n"
     )
     (ckpt_dir_out / "README.md").write_text(readme, encoding="utf-8")
     return len(entries)
@@ -131,7 +155,8 @@ def write_readme_and_license() -> None:
     readme = (
         "# Reproducibility Package — Casting Defect Classification (CNN–ViT Fusion Revision v12)\n\n"
         "GitHub Repository: https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark  \n"
-        "Binary Checkpoints: `checkpoints/SHA256SUMS.txt` indexes all 128 trained `.pth`/`.joblib` files (11.46 GiB; hosted via corresponding-author request due to Git size limits).\n\n"
+        "Checkpoints: Key Protocol O Seed-42 weights (< 95 MiB) are published directly in `checkpoints/protocol_o/`; "
+        "`checkpoints/SHA256SUMS.txt` indexes all 128 files (11.46 GiB across all seeds and protocols).\n\n"
         "## 1. Environment Setup\n"
         "Tested on Windows 11 with Python 3.14 / PyTorch 2.11.0+cu128 (`NVIDIA GeForce RTX 3050 Laptop GPU`, 4 GB VRAM).\n\n"
         "```powershell\n"
@@ -171,12 +196,14 @@ def write_readme_and_license() -> None:
     (REL_DIR / "LICENSE").write_text(lic, encoding="utf-8")
 
 
-    (REL_DIR / ".gitignore").write_text(
-        ".venv/\n__pycache__/\n*.pyc\n*.pth\n*.pt\n*.joblib\n*.pkl\n"
-        "results/hog_features_128.npz\nresults/phase1_similarity_features.npz\n"
-        "external_data/\n*.tmp\n",
-        encoding="utf-8",
-    )
+    git_ignore_lines = [
+        ".venv/", "__pycache__/", "*.pyc", "*.pth", "*.pt", "*.joblib", "*.pkl",
+        "!checkpoints/protocol_o/",
+    ] + [f"!checkpoints/protocol_o/{fn}" for fn in PUBLISHED_SEED42_CKPTS] + [
+        "results/hog_features_128.npz", "results/phase1_similarity_features.npz",
+        "external_data/", "*.tmp", "",
+    ]
+    (REL_DIR / ".gitignore").write_text("\n".join(git_ignore_lines), encoding="utf-8")
 
 
 def main() -> None:

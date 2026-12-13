@@ -236,7 +236,7 @@ def main() -> None:
         (
             "[Tag: New Multi-Seed Controlled Ablation & Robustness Experiments]\n"
             "We implemented and ran the complete controlled comparison matrix over five random seeds (42–46) on matched manifests "
-            "(effective batch 32, identical AdamW/cosine settings, clean validation early stopping):\n"
+            "(effective batch 32, identical AdamW/cosine settings, cluster-grouped validation early stopping):\n"
             "1. Controlled Ablation Chain (identical conv1–layer3 fine-tuning): Ablation A (L3+GAP+MLP, 8.81M params) achieves "
             f"{fm('protocol_o','ablation_a')} (O), {fm('protocol_f','ablation_a')} (F), and {fm('protocol_g','ablation_a')} (G). Adding 1×1 compression "
             f"(Ablation B, 9.20M params) yields {fm('protocol_o','ablation_b')} (O) and {fm('protocol_g','ablation_b')} (G). Adding the 4-layer Transformer + "
@@ -274,13 +274,15 @@ def main() -> None:
             "in Matplotlib showing 196 tokens (14×14×512), audited module parameter counts, 16×2 gradient accumulation for 4 GB VRAM parity, "
             f"and no obsolete 7×7 token-grid or SHAP labels. Figure 10 ({pg('Figure 10.')}) was regenerated with unique Seed-42 counts (n=715) and "
             "5-seed pooled sums (n=3,575) with corrected caption. We also note why CNN–ViT latency changed from the preliminary 33.05 ms to "
-            "11.82 ms end-to-end (8.94 ms GPU forward): the revised timing replaces unsynchronized ad-hoc inference with 60 GPU warmup passes, "
+            f"11.82 ms end-to-end ({float(raw_lat['cnn_vit']['forward_only']['median_ms']):.2f} ms GPU forward): the revised timing replaces unsynchronized ad-hoc inference with 60 GPU warmup passes, "
             "explicit torch.cuda.synchronize(), and batch-1 FP32 measurement over all 715 × 3 repeats (Section 3.8).\n"
             "3. Complete Reproducibility Package: Publicly released on GitHub:\n"
             "   https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark\n"
             f"(documented on {pg('Data and code availability')}), containing all Python scripts, YAML configs, requirements.txt, split CSVs, per-image "
-            "predictions, parameter audits, reproduce_tables.py verified from clean execution, and checkpoints/SHA256SUMS.txt indexing all 128 "
-            "binary checkpoint files (11.46 GiB; available from the corresponding author upon request as binary weights exceed Git limits).\n"
+            "predictions, parameter audits, reproduce_tables.py verified from clean execution, all nine Protocol O Seed-42 checkpoints under 100 MiB "
+            "published directly under checkpoints/protocol_o/ (ResNet-50 Matched, Ablation A, Ablation B, CNN–ViT Fusion, DeiT-Small, ResNet-18, "
+            "ResNet-50 L4-only, EfficientNet-B0, RF-HOG), and checkpoints/SHA256SUMS.txt indexing all 128 checkpoint files (11.46 GiB; oversized "
+            ">100 MiB binaries VGG-16, Custom CNN, SVM-HOG and remaining seeds available upon request).\n"
             "4. Distinction Between New Experiments and Editorial Changes: Identified in every response item and consolidated in the "
             "closing Change Map table at the end of this Response Letter."
         ),
@@ -306,7 +308,7 @@ def main() -> None:
             f"Section 1 ({pg('comparing SA, LKA, and CBAM')}) and Bibliography ({pg('Moshayedi, A. J., Nowzari')}) as [44], accurately citing attention-augmented YOLOv11 (SA/LKA/CBAM) multi-class surface defect detection.\n"
             "4. 10.47852/AIAbonview62027236 — Khan & Zhang (2026), Artificial Intelligence and Applications: after resolving the DOI and "
             "reviewing its paper details ('Lightweight AI for Cultural Pattern Recognition: Safeguarding South Asian Regional Embroidery "
-            f"Heritage', MobileNetV2 on 5,200 embroidery images achieving 97.3%), we added it accurately in Section 1.1 ({pg('regional embroidery images')}) and "
+            f"Heritage', MobileNetV2 on 5,200 embroidery images achieving 97.3%, verified against the published article), we added it accurately in Section 1.1 ({pg('regional embroidery images')}) and "
             f"Bibliography ({pg('Khan, A. S., & Zhang, J.')}) as [50] right beside lightweight MobileNetV2 casting inspection [48], noting its external textile domain honestly.\n\n"
             "B. Core Experimental Pipeline Fixes [New Experiments]:\n"
             "All enumeration bugs, cluster-grouped validation splits (Protocols O/F/G + HSS-IAD), positional embedding registration, "
@@ -322,7 +324,7 @@ def main() -> None:
             f"(7) Figure 11: Regenerated ({pg('Figure 11.')}) with stratified random 4 TP + 4 TN + all 2 FN (0 FP); eliminated both placeholder panels.\n"
             f"(8) Figure 12: Regenerated ({pg('Figure 12.')}) using ALL 715 test predictions (451 Defective, 264 Acceptable) + balanced random examples; removed empty-panel text.\n"
             f"(9) Table 9 & Sec 4.8 linking: Added [46] Sundaram & Zeid (2023), [47] Gupta et al. (2023), and [48] Sambandam et al. (2023) plus [8] Diep (2025); verified metrics against source abstracts/PDFs (including Explainability='None' for [46], correcting the earlier Grad-CAM misattribution) ({pg('Table 9.')}).\n"
-            f"(10) Table 5 replacement: Replaced uninformative 15–60 s conveyor table with measured GPU forward & end-to-end latencies plus CPU HOG+extraction timings evaluated against illustrative 20 parts/s (50 ms) and 50 parts/s (20 ms) budgets ({pg('Table 5.')}); preliminary unsynchronized 33.05 ms timing is explained as superseded by 60-warmup synchronized batch=1 profiling (11.82 ms E2E, 8.94 ms forward).\n"
+            f"(10) Table 5 replacement: Replaced uninformative 15–60 s conveyor table with measured GPU forward & end-to-end latencies plus CPU HOG+extraction timings evaluated against illustrative 20 parts/s (50 ms) and 50 parts/s (20 ms) budgets ({pg('Table 5.')}); preliminary unsynchronized 33.05 ms timing is explained as superseded by 60-warmup synchronized batch=1 profiling (11.82 ms E2E, {float(raw_lat['cnn_vit']['forward_only']['median_ms']):.2f} ms forward).\n"
             f"(11) Table 8 condensation: Shortened Table 8 ({pg('Table 8.')}) to 5 concise rows and corrected Consumer's Risk (n=453 Wilson 95% upper bounds 1.39%–1.86% > 1.0% -> 'Not demonstrated').\n"
             f"(12) 21.9M trainable vs. updated: Fixed pos_embed prior to optimizer build and audited every tensor in Table 10 ({pg('Table 10.')}; 21,909,826 total = trainable = updated).\n"
             f"(13) Reference [21]: Cited Ambhore et al. (2025) truthfully in Section 1.1 ({pg('hardened-steel')}) as a broader manufacturing-ML example alongside casting property/continuous-casting studies [23–24], keeping [1–41] unrenumbered.\n"
@@ -337,8 +339,8 @@ def main() -> None:
             "[Tag: New Experiments + Code Fixes]\n"
             "Done across all 12 models and all five seeds (42–46). After fixing double-enumeration using deduplicated path indexing "
             "(6,633 train folder; 715 test folder) and registering pos_embed inside __init__ before optimizer construction, every model "
-            "was retrained from scratch on clean group-aware splits. Per-image predictions (predictions/<protocol>/<model>/seed<k>.csv) "
-            "were saved for every run, from which Tables 1–4, 7, 10–12 and Figures 3–10, 13–16 were programmatically generated. "
+            "was retrained from scratch on cluster-grouped validation splits. Per-image predictions (predictions/<protocol>/<model>/seed<k>.csv) "
+            "were saved for every run, from which Tables 1–4, 7, 10–13 and Figures 3–10, 13–16 were programmatically generated. "
             "In addition, evaluating the saved old checkpoints on the 715 unique images confirmed exact agreement with all previously "
             "reported counts (CNN–ViT 99.86%, 1 FN; ResNet-50 99.44%, 2 FP + 2 FN; exact McNemar b=3, c=0, p=0.25). Under the "
             f"repaired 5-seed Protocol O pipeline, ResNet-50 (Matched) ({fm('protocol_o','resnet50_matched')}) and Ablation A ({fm('protocol_o','ablation_a')}) "
@@ -398,7 +400,7 @@ def main() -> None:
             f"Matched {robust['resnet50_matched']['gauss_noise_0.10']['mean']:.2f}%), while attaining {fm('hss_iad_supervised','deit_small')} accuracy "
             f"({fm('hss_iad_supervised','deit_small','f1')} F1) on supervised HSS-IAD.\n"
             f"Location: Section 3 ({pg('3. Machine Learning Models')}), Section 3.9 ({pg('3.9 CNN')}), Section 4.1–4.3, Section 4.9 "
-            f"({pg('4.9 Leakage Audit')}), Tables 1–4, 10–12, Figures 4, 14–16 (highlighted in yellow)."
+            f"({pg('4.9 Leakage Audit')}), Tables 1–4, 10–13 ({pg('Table 13.')}), Figures 4, 14–16 (highlighted in yellow)."
         ),
     )
 
@@ -412,11 +414,12 @@ def main() -> None:
             "inspection, cos8 >= 0.996 captures all 64 exact acceptable-class test–train SHA-256 duplicates plus 47 transformed near-duplicates "
             f"(111/715 = {clust['test_with_train_neighbor_pct']:.2f}% of official test images across 108 proxy clusters; 6,666 clusters total, "
             "0 mixed-label clusters). Using these proxy clusters, we added two new evaluation protocols alongside Protocol O:\n"
-            "- Protocol F (Filtered Clean Test, n=604): every ImageNet CNN & CNN–ViT achieved 100.00 ± 0.00% on the 111 leaked items, "
-            "confining all errors to the 604 non-duplicate test images (ResNet-50 Matched & Ablation A 99.74%, DeiT-Small 99.64%, CNN–ViT 99.54%).\n"
-            "- Protocol G (70/15/15 Cluster-Grouped Re-Split, n=1,103 test): no proxy cluster crosses train/val/test; all ImageNet models "
-            f"score 99.91%–99.96%, whereas Custom CNN drops from {fm('protocol_o','custom_cnn')} to {fm('protocol_g','custom_cnn')} (CNN–ViT +1.03 pp, "
-            "p_Holm < 0.05 in 4/5 seeds). We explicitly state as a limitation that without physical part IDs, clusters are visual similarity proxies.\n"
+            "- Protocol F (Filtered Clean Test, n=604): all ResNet-family models, Ablations A/B, and CNN–ViT Fusion achieved 100.00 ± 0.00% on the 111 overlapping items "
+            "(DeiT-Small 99.82%, VGG-16 99.64%, EfficientNet-B0 99.10%), concentrating pretrained errors in the 604 non-duplicate test images "
+            "(ResNet-50 Matched & Ablation A 99.74%, DeiT-Small 99.64%, CNN–ViT 99.54%).\n"
+            "- Protocol G (70/15/15 Cluster-Grouped Re-Split, n=1,103 test): no proxy cluster crosses train/val/test; ImageNet-pretrained ResNet, DeiT, "
+            f"and fusion models score 99.91%–99.96%, whereas Custom CNN drops from {fm('protocol_o','custom_cnn')} to {fm('protocol_g','custom_cnn')} (CNN–ViT +1.03 pp, "
+            "p_Holm < 0.05 in 4/5 seeds; Table 13). We explicitly state as a limitation that without physical part IDs, clusters are visual similarity proxies.\n"
             f"Location: Section 2.3 ({pg('2.3 Data Partitioning')}), Section 4.3 ({pg('4.3 Uncertainty and Statistical')}), Section 4.9 "
             f"({pg('4.9 Leakage Audit')}), Section 4.10 ({pg('4.10 Limitations')}), Tables 3 & 11, Figure 13 ({pg('Figure 13.')}) (highlighted in yellow)."
         ),
@@ -450,34 +453,48 @@ def main() -> None:
 
     # ---------------- CLOSING SUMMARY TABLE: NEW EXPERIMENTS vs EDITORIAL CORRECTIONS ----------------
     h = doc.add_paragraph()
+    hppr = h._element.get_or_add_pPr()
+    hppr.append(OxmlElement("w:keepNext"))
     hr = h.add_run("Summary Change Map: New Experiments vs. Editorial Corrections (R3.5 & All Tracker Items)")
     hr.bold = True
 
     map_rows = [
         ["Item / Tracker ID", "Classification", "What Was Done", "Revised Manuscript Location"],
         ["R3.1 / R2.5 Leakage & Splits", "New Experiment", "Deduplicated indexing; SHA-256 + cos8>=0.996 proxy clustering (6,666 clusters; 111/715 overlap); Protocols O, F, G manifests & unit tests", f"Sec 2.3 ({pg('2.3 Data Partitioning')}), Sec 4.9 ({pg('4.9 Leakage Audit')}), Table 3 ({pg('Table 3.')}), Table 11 ({pg('Table 11.')}), Fig 13 ({pg('Figure 13.')})"],
-        ["R2.B / R2.1 / R2.2 Multi-Seed Retraining", "New Experiment + Code Fix", "Fixed pos_embed init before optimizer + clean group-aware val; retrained all 12 models x 5 seeds (42–46) with per-image CSVs", f"Sec 2.2, 3.8–3.10, 4.1–4.5, Tables 1–4, 7, Figs 3–7, 10"],
-        ["R3.2 Legacy Audit & Stats", "Legacy Verification + New Analysis", "Verified old checkpoints on 715 unique images (b=3, c=0, p=0.25); Student t-CI (df=4) assumptions & Holm-adjusted per-seed exact McNemar across O, G & HSS-IAD", f"Sec 3.10 ({pg('3.10 Model Evaluation')}), Sec 4.3 ({pg('4.3 Uncertainty and Statistical')}), Sec 4.9, Tables 4 & 13 ({pg('Table 4.')}, {pg('Table 13.')})"],
+        ["R2.B / R2.1 / R2.2 Multi-Seed Retraining", "New Experiment + Code Fix", "Fixed pos_embed init before optimizer + cluster-grouped val; retrained all 12 models x 5 seeds (42–46) with per-image CSVs", f"Sec 2.2, 3.8–3.10, 4.1–4.5, Tables 1–4, 7, Figs 3–7, 10"],
+        ["R3.2 Legacy Audit & Stats", "Legacy Verification + New Analysis", "Verified old checkpoints on 715 unique images (b=3, c=0, p=0.25); Student t-CI (df=4) assumptions & Holm-adjusted per-seed exact McNemar across O, G & HSS-IAD (incl. Note to Table 13)", f"Sec 3.10 ({pg('3.10 Model Evaluation')}), Sec 4.3 ({pg('4.3 Uncertainty and Statistical')}), Sec 4.9, Tables 4 & 13 ({pg('Table 4.')}, {pg('Table 13.')})"],
         ["R3.4 / R2.3–R2.4 Ablations & DeiT", "New Experiment", "Evaluated ResNet-50 (Matched), Ablation A (L3+GAP), Ablation B (L3+1x1), CNN–ViT Fusion, DeiT-Small & Custom CNN across O, F, G & [0,1] perturbations", f"Sec 3.9, 4.9, Tables 10–13, Figs 14–15 ({pg('Figure 14.')}–{pg('Figure 15.')})"],
         ["R2.6 External Dataset (HSS-IAD)", "New Experiment", "Verified 512×512 Dabhi subset (cos=0.9619); 10-model zero-shot (n=160) & exploratory supervised (n=437, 4.35% def) on HSS-IAD Casting_class1–3 [45]", f"Sec 2.3, 4.9, 4.10, Tables 12–13 ({pg('Table 12.')}–{pg('Table 13.')}), Fig 16 ({pg('Figure 16.')})"],
-        ["Phase 4 Latency & Calibration", "New Experiment", "Measured batch=1 FP32 RTX 3050 GPU fwd/E2E (60 warmup, cuda.synchronize, 715x3), CPU HOG E2E + pickled sizes, ECE/Brier/reject-option", f"Sec 3.8, 4.4–4.5, 4.9, Tables 2, 5, 6, 8, Figs 8–9"],
+        ["Latency & calibration", "New Experiment", "Measured batch=1 FP32 RTX 3050 GPU fwd/E2E (60 warmup, cuda.synchronize, 715x3), CPU HOG E2E + pickled sizes, ECE/Brier/reject-option", f"Sec 3.8, 4.4–4.5, 4.9, Tables 2, 5, 6, 8, Figs 8–9"],
         ["R3.3 / R2.C.7–8 Saliency & Adebayo", "New Experiment + Editorial Fix", "Removed SHAP acronym; stratified random Fig 11 (4 TP, 4 TN, 2 FN); all-715 Fig 12; seeded Adebayo n=50 randomization check; removed empty-panel text", f"Sec 3.11 ({pg('3.11 Explainability')}), Sec 4.6 ({pg('4.6 Qualitative Saliency')}), Figs 11–12 ({pg('Figure 11.')}–{pg('Figure 12.')})"],
-        ["R3.5 Audit, Figs 1–2, 10 & Release", "Code Verification + Redraw + Package", "Audited 21,909,826 updated params (incl. pos_embed); redrew Figs 1–2, 10; published code/configs/splits/CSVs/SHA256SUMS on GitHub", f"Sec 2.2, 3.9, 4.9, Table 10 ({pg('Table 10.')}), Figs 1, 2, 10, Data Availability ({pg('Data and code availability')})"],
+        ["R3.5 Audit, Figs 1–2, 10 & Release", "Code Verification + Redraw + Package", "Audited 21,909,826 updated params (incl. pos_embed); redrew Figs 1–2, 10; published code/configs/splits/CSVs/SHA256SUMS + 9 Protocol O Seed-42 weights on GitHub", f"Sec 2.2, 3.9, 4.9, Table 10 ({pg('Table 10.')}), Figs 1, 2, 10, Data Availability ({pg('Data and code availability')})"],
         ["R1.1 Novelty Reframing", "Editorial Reframing", "Disclaimed architectural novelty; anchored contributions in empirical leakage audit, controlled ablation, multi-seed stats & HSS-IAD", f"Abstract ({pg('Abstract:')}), Sec 1.2 ({pg('1.2 Research Gaps')}), Sec 5 ({pg('5. Conclusion')})"],
-        ["R2.A Suggested DOIs & R2.C.13 Ref [21]", "Editorial + Verification", "Verified and cited [42–44] in Intro, [50] (embroidery MobileNetV2) & [21] (manufacturing ML) in Sec 1.1; appended [42–50]", f"Sec 1 ({pg('surface cracks, porosity')}–{pg('comparing SA, LKA, and CBAM')}), Sec 1.1 ({pg('regional embroidery images')}, {pg('hardened-steel')}), References [42–50] ({pg('Moshayedi, A. J., Nowzari')}, {pg('Khan, A. S., & Zhang, J.')})"],
+        ["R2.A Suggested DOIs & R2.C.13 Ref [21]", "Editorial + Verification", "Verified and cited [42–44] in Intro, [50] (embroidery MobileNetV2 97.3%, 5,200 imgs) & [21] (manufacturing ML) in Sec 1.1; appended [42–50]", f"Sec 1 ({pg('surface cracks, porosity')}–{pg('comparing SA, LKA, and CBAM')}), Sec 1.1 ({pg('regional embroidery images')}, {pg('hardened-steel')}), References [42–50] ({pg('Moshayedi, A. J., Nowzari')}, {pg('Khan, A. S., & Zhang, J.')})"],
         ["R2.C.1–6, 9–12, 14 Minor Fixes", "Editorial + Table Rebuild", "Fixed γ=scale, SDT removal, stray E/], NVIDIA typo, Table 1 sort, Table 5/8 updates (FN CI not demonstrated), verified [8, 46–48], ~260-word Abstract", f"Abstract, Sec 2.2–2.3, 3.1, 3.7, 3.10, 4.1, 4.4–4.8"],
     ]
     tbl_cm = doc.add_table(rows=len(map_rows), cols=4)
     tbl_cm.style = "Table Grid"
     for ri, rvals in enumerate(map_rows):
+        trPr = tbl_cm.rows[ri]._tr.get_or_add_trPr()
+        if trPr.find(qn("w:cantSplit")) is None:
+            trPr.append(OxmlElement("w:cantSplit"))
+        if ri == 0 and trPr.find(qn("w:tblHeader")) is None:
+            trPr.append(OxmlElement("w:tblHeader"))
         for ci, val in enumerate(rvals):
             set_cell_text(tbl_cm.rows[ri].cells[ci], val, font_pt=9, bold=(ri == 0))
+            if ri == 0:
+                for cp in tbl_cm.rows[ri].cells[ci]._tc.findall(qn("w:p")):
+                    cppr = cp.get_or_add_pPr()
+                    if cppr.find(qn("w:keepNext")) is None:
+                        cppr.append(OxmlElement("w:keepNext"))
 
     closing = doc.add_paragraph()
+    closing.paragraph_format.space_before = Pt(6)
+    closing.paragraph_format.space_after = Pt(0)
     cr = closing.add_run(
-        "\nWe thank the Editor and all three Reviewers once again for their detailed, constructive critiques, which substantially "
-        "strengthened the experimental rigor, statistical transparency, and reproducibility of this manuscript.\n\n"
-        "Sincerely,\nDr. Nitin Ambhore (Corresponding Author)\nOn behalf of all co-authors"
+        "We thank the Editor and all three Reviewers once again for their detailed, constructive critiques, which substantially "
+        "strengthened the experimental rigor, statistical transparency, and reproducibility of this manuscript.\n"
+        "Sincerely, Dr. Nitin Ambhore (Corresponding Author), on behalf of all co-authors."
     )
     cr.font.name = "Times New Roman"
     cr.font.size = Pt(10)

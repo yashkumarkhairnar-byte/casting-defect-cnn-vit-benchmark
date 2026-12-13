@@ -155,10 +155,10 @@
 | Ablation B (L3+1x1) | 57.00 ± 0.28 | 0.623 ± 0.016 | 95.65 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.9342 ± 0.0297 |
 | Custom 3-Layer CNN | 53.12 ± 2.69 | 0.517 ± 0.010 | 95.65 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.8870 ± 0.0318 |
 | RF-HOG | N/A | N/A | 95.65 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.7945 ± 0.0335 |
-| VGG-16 | 58.25 ± 1.49 | 0.530 ± 0.010 | Not tuned | Not tuned | Not tuned | Not tuned |
-| ResNet-50 (L4 only) | 57.88 ± 1.30 | 0.574 ± 0.031 | Not tuned | Not tuned | Not tuned | Not tuned |
-| ResNet-18 | 56.88 ± 0.00 | 0.566 ± 0.016 | Not tuned | Not tuned | Not tuned | Not tuned |
-| EfficientNet-B0 | 55.50 ± 0.68 | 0.537 ± 0.012 | Not tuned | Not tuned | Not tuned | Not tuned |
+| VGG-16 | 58.25 ± 1.49 | 0.530 ± 0.010 | — | — | — | — |
+| ResNet-50 (L4 only) | 57.88 ± 1.30 | 0.574 ± 0.031 | — | — | — | — |
+| ResNet-18 | 56.88 ± 0.00 | 0.566 ± 0.016 | — | — | — | — |
+| EfficientNet-B0 | 55.50 ± 0.68 | 0.537 ± 0.012 | — | — | — | — |
 
 ## table_13
 | Protocol | Comparison (M1 vs M2) | ΔAcc Mean (pp) | 95% t-CI ΔAcc | Mean b / c (M1+ / M2+) | Median Exact p | Min–Max Exact p | Median (Min) Holm p [Sig/5] |

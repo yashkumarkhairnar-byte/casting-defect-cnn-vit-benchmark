@@ -1082,37 +1082,37 @@
         "VGG-16",
         "58.25 \u00b1 1.49",
         "0.530 \u00b1 0.010",
-        "Not tuned",
-        "Not tuned",
-        "Not tuned",
-        "Not tuned"
+        "\u2014",
+        "\u2014",
+        "\u2014",
+        "\u2014"
       ],
       [
         "ResNet-50 (L4 only)",
         "57.88 \u00b1 1.30",
         "0.574 \u00b1 0.031",
-        "Not tuned",
-        "Not tuned",
-        "Not tuned",
-        "Not tuned"
+        "\u2014",
+        "\u2014",
+        "\u2014",
+        "\u2014"
       ],
       [
         "ResNet-18",
         "56.88 \u00b1 0.00",
         "0.566 \u00b1 0.016",
-        "Not tuned",
-        "Not tuned",
-        "Not tuned",
-        "Not tuned"
+        "\u2014",
+        "\u2014",
+        "\u2014",
+        "\u2014"
       ],
       [
         "EfficientNet-B0",
         "55.50 \u00b1 0.68",
         "0.537 \u00b1 0.012",
-        "Not tuned",
-        "Not tuned",
-        "Not tuned",
-        "Not tuned"
+        "\u2014",
+        "\u2014",
+        "\u2014",
+        "\u2014"
       ]
     ],
     "table_13": [

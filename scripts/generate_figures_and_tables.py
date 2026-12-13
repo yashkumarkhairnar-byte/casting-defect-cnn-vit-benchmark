@@ -425,10 +425,10 @@ def generate_all(rev_dir: Path = REV_DIR):
             DISPLAY_NAMES[m],
             fmt_ms(zr["accuracy_mean"], zr["accuracy_sd"], int(zr["n_seeds"])),
             fmt_ms(zr["roc_auc_mean"], zr["roc_auc_sd"], int(zr["n_seeds"]), dec=3),
-            "Not tuned",
-            "Not tuned",
-            "Not tuned",
-            "Not tuned",
+            "—",
+            "—",
+            "—",
+            "—",
         ])
     tables_exact["table_12"] = t12_rows
 

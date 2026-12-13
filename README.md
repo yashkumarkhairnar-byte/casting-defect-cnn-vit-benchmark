@@ -1,7 +1,7 @@
 # Reproducibility Package — Casting Defect Classification (CNN–ViT Fusion Revision v12)
 
 GitHub Repository: https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark  
-Binary Checkpoints: `checkpoints/SHA256SUMS.txt` indexes all 128 trained `.pth`/`.joblib` files (11.46 GiB; hosted via corresponding-author request due to Git size limits).
+Checkpoints: Key Protocol O Seed-42 weights (< 95 MiB) are published directly in `checkpoints/protocol_o/`; `checkpoints/SHA256SUMS.txt` indexes all 128 files (11.46 GiB across all seeds and protocols).
 
 ## 1. Environment Setup
 Tested on Windows 11 with Python 3.14 / PyTorch 2.11.0+cu128 (`NVIDIA GeForce RTX 3050 Laptop GPU`, 4 GB VRAM).

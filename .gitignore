@@ -5,6 +5,16 @@ __pycache__/
 *.pt
 *.joblib
 *.pkl
+!checkpoints/protocol_o/
+!checkpoints/protocol_o/resnet50_matched_seed42.pth
+!checkpoints/protocol_o/ablation_a_seed42.pth
+!checkpoints/protocol_o/ablation_b_seed42.pth
+!checkpoints/protocol_o/cnn_vit_seed42.pth
+!checkpoints/protocol_o/deit_small_seed42.pth
+!checkpoints/protocol_o/resnet18_seed42.pth
+!checkpoints/protocol_o/resnet50_last_seed42.pth
+!checkpoints/protocol_o/efficientnet_b0_seed42.pth
+!checkpoints/protocol_o/rf_hog_seed42.pkl
 results/hog_features_128.npz
 results/phase1_similarity_features.npz
 external_data/

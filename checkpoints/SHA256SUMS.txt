@@ -1,4 +1,4 @@
-# SHA-256 Checksums for Trained Model Checkpoints (Zenodo Artifact)
+# SHA-256 Checksums for Trained Model Checkpoints (128 Total Artifacts)
 # Format: <sha256>  <size_bytes>  <relative_path>
 fea925857796c74c9f7b5395525e94b9b97b0215f208c50c844f341c8e0b328d      35437931  checkpoints/hss_iad_supervised/ablation_a_seed42.pth
 7825d4309ba9d7900b31a9ec721fdbb18a3473da6e12fb22908e76fc539292ef      35437931  checkpoints/hss_iad_supervised/ablation_a_seed43.pth

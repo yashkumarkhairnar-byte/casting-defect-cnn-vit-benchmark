@@ -6,24 +6,20 @@
     "1. Introduction": [
       1
     ],
-    "[42]": [
-      2,
-      49
+    "surface cracks, porosity": [
+      2
     ],
     "1.1 Related Work": [
       3
     ],
-    "[43]": [
-      3,
-      49
+    "robotic visual inspection": [
+      3
     ],
-    "[44]": [
-      3,
-      49
+    "comparing SA, LKA, and CBAM": [
+      3
     ],
-    "[50]": [
-      3,
-      49
+    "regional embroidery images": [
+      3
     ],
     "hardened-steel": [
       3
@@ -159,44 +155,31 @@
     "Figure 16.": [
       41
     ],
+    "Note to Table 13.": [
+      43
+    ],
     "Table 13.": [
       43
     ],
     "4.10 Limitations": [
-      44
-    ],
-    "5. Conclusion": [
-      44
-    ],
-    "Data and code availability": [
       45
     ],
-    "References": [
+    "5. Conclusion": [
+      45
+    ],
+    "Data and code availability": [
       46
     ],
+    "References": [
+      47
+    ],
     "Moshayedi, A. J., Nowzari": [
-      49
+      50
     ],
     "Khan, A. S., & Zhang, J.": [
-      49
+      51
     ],
-    "_total_pages": 49,
-    "surface cracks, porosity": [
-      2
-    ],
-    "robotic visual inspection": [
-      3
-    ],
-    "YOLOv11": [
-      3,
-      49
-    ],
-    "regional embroidery images": [
-      3
-    ],
-    "comparing SA, LKA, and CBAM": [
-      3
-    ]
+    "_total_pages": 51
   },
   "clean": {
     "Abstract:": [
@@ -205,24 +188,20 @@
     "1. Introduction": [
       1
     ],
-    "[42]": [
-      2,
-      49
+    "surface cracks, porosity": [
+      2
     ],
     "1.1 Related Work": [
       3
     ],
-    "[43]": [
-      3,
-      49
+    "robotic visual inspection": [
+      3
     ],
-    "[44]": [
-      3,
-      49
+    "comparing SA, LKA, and CBAM": [
+      3
     ],
-    "[50]": [
-      3,
-      49
+    "regional embroidery images": [
+      3
     ],
     "hardened-steel": [
       3
@@ -358,43 +337,30 @@
     "Figure 16.": [
       41
     ],
+    "Note to Table 13.": [
+      43
+    ],
     "Table 13.": [
       43
     ],
     "4.10 Limitations": [
-      44
-    ],
-    "5. Conclusion": [
-      44
-    ],
-    "Data and code availability": [
       45
     ],
-    "References": [
+    "5. Conclusion": [
+      45
+    ],
+    "Data and code availability": [
       46
     ],
+    "References": [
+      47
+    ],
     "Moshayedi, A. J., Nowzari": [
-      49
+      50
     ],
     "Khan, A. S., & Zhang, J.": [
-      49
+      51
     ],
-    "_total_pages": 49,
-    "surface cracks, porosity": [
-      2
-    ],
-    "robotic visual inspection": [
-      3
-    ],
-    "YOLOv11": [
-      3,
-      49
-    ],
-    "regional embroidery images": [
-      3
-    ],
-    "comparing SA, LKA, and CBAM": [
-      3
-    ]
+    "_total_pages": 51
   }
 }

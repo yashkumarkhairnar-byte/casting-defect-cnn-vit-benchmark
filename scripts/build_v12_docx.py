@@ -928,7 +928,7 @@ def build_v12() -> None:
         ps[24],
         (
             "In summary, existing casting-inspection benchmarks leave four methodological gaps: (1) missing near-duplicate and "
-            "group-aware split controls capable of quantifying inflated accuracy from augmented variants across train and test "
+            "group-aware split controls capable of quantifying the effect of augmented variants across train and test "
             "sets; (2) missing component ablations and parameter-matched Transformer baselines needed to determine whether "
             "self-attention adds value beyond convolutional fine-tuning; (3) incomplete multi-seed statistical testing, "
             "probability calibration, perturbation robustness, and cross-dataset validation; and (4) unmeasured end-to-end CPU/GPU "
@@ -1539,8 +1539,8 @@ def build_v12() -> None:
             "mean error counts, mean FP/FN decomposition, 5-seed 95% Student t-intervals (df = 4), Seed-42 95% Wilson intervals, "
             "and Protocol F stratification separating clean test samples (n = 604) from near-duplicate test samples (n = 111). "
             "Across the top eight models, 95% t-intervals overlap broadly (ResNet-50 Matched 99.58–99.97%, Ablation A 99.49–100.00%, "
-            "DeiT-Small 99.57–99.76%, CNN–ViT Fusion 99.38–99.83%, ResNet-18 99.33–99.83%), separating only EfficientNet-B0 "
-            "(97.02–97.67%) and RF-HOG (96.07–97.33%) clearly below the top group."
+            "DeiT-Small 99.57–99.76%, CNN–ViT Fusion 99.38–99.83%, ResNet-18 99.33–99.83%), separating VGG-16 (98.74–99.42%), "
+            "EfficientNet-B0 (97.02–97.67%), and RF-HOG (96.07–97.33%) clearly below the top group."
         ),
         "Section 4.3 Multi-seed CI Overview (P143)",
         changelog,
@@ -1604,7 +1604,7 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[150],
         (
-            "These results confirm quantitatively that on Dabhi pump-impeller images under Protocol O, adding the 1×1 channel "
+            "These results indicate quantitatively that on Dabhi pump-impeller images under Protocol O, adding the 1×1 channel "
             "reduction and 4-layer Transformer encoder provides no statistically detectable accuracy improvement over fine-tuning "
             "ResNet-50 conv1–layer3 alone. Moreover, as shown in Section 4.9 (Table 13), statistical power separates models clearly "
             "when evaluated under cluster-grouped splitting (Protocol G, where CNN–ViT exceeds Custom CNN by +1.03 pp, p_Holm < 0.05 "
@@ -1890,7 +1890,7 @@ def build_v12() -> None:
             "Under our controlled five-seed Protocol O evaluation, matched fine-tuned ResNet-50 (99.78 ± 0.16%) and Ablation A "
             "(99.78 ± 0.23%) align numerically with leading published Dabhi results [8, 46] while establishing lower computational "
             "latency than VGG-16 or HOG baselines and explicitly exposing the 15.52% test–train near-duplicate fraction that "
-            "uncontrolled random splits can inflate."
+            "uncontrolled random splits may inflate."
         ),
         "Section 4.8 Controlled Literature Positioning (P203)",
         changelog,
@@ -1966,8 +1966,8 @@ def build_v12() -> None:
         f"{leak_m['deit_small']['with_neighbor_acc_mean']:.2f}%, VGG-16: {leak_m['vgg16']['with_neighbor_acc_mean']:.2f}%, "
         f"EfficientNet-B0: {leak_m['efficientnet_b0']['with_neighbor_acc_mean']:.2f}%; Table 3), concentrating pretrained errors in "
         f"the 604 non-duplicate Protocol F samples; however, because overlap affects only 15.52% of test images, clean versus full "
-        f"Protocol O accuracy differs by just 0.03–0.32 percentage points across pretrained models (with Custom CNN scoring 0.15 pp "
-        f"higher on the clean subset). Under full 70/15/15 cluster-grouped splitting (Protocol G, n = 1,103; Tables 11 and 13), "
+        f"Protocol O accuracy differs by just 0.03–0.32 percentage points from unrounded 5-seed means (0.02–0.32 pp from rounded "
+        f"Table 3 means; Custom CNN scores +0.15 pp unrounded / +0.14 pp rounded higher on the clean subset). Under full 70/15/15 cluster-grouped splitting (Protocol G, n = 1,103; Tables 11 and 13), "
         f"ImageNet-pretrained ResNet, DeiT, and fusion networks maintain 99.91%–99.96% accuracy (0.4–1.0 mean errors), whereas "
         f"non-pretrained Custom 3-Layer CNN drops from {fm('protocol_o','custom_cnn')}% (O) to {fm('protocol_g','custom_cnn')}% "
         f"(G, 12.0 ± 4.5 errors), giving CNN–ViT Fusion a statistically significant +1.03 pp advantage over Custom CNN "
@@ -2095,13 +2095,23 @@ def build_v12() -> None:
     )
     t13_cap_p = add_para_to_49(
         "Table 13. Exploratory Per-Seed Exact Two-Sided McNemar Tests on Cluster-Grouped Protocol G (n = 1,103) and Supervised HSS-IAD (n = 437) Across Five Seeds",
-        align="center", sb=100, sa=60, sz=24
+        align="center", sb=40, sa=40, sz=24
     )
     anchor_49 = insert_new_table_after(
         anchor_49, d["tables"]["table_13"], doc.tables[0]._element, total_width_in=10.5, font_pt=12,
-        col_weights=[1.25, 2.15, 0.80, 1.40, 1.05, 0.85, 1.30, 1.70], lr_dxa=28, tb_dxa=16
+        col_weights=[1.25, 2.25, 0.78, 1.38, 1.04, 0.85, 1.30, 1.65], lr_dxa=26, tb_dxa=8
     )
     t13_tbl_el = anchor_49
+    t13_note_p = add_para_to_49(
+        (
+            "Note to Table 13. On Protocol G, Ablation A and Ablation B differ on 2/1,103 images in Seed 42 and Seed 43, producing "
+            "mirrored discordances relative to CNN–ViT Fusion (Seed 42: b/c = 0/1 vs. 2/1; Seed 43: b/c = 2/1 vs. 0/1; Seeds 44–45: "
+            "0/0; Seed 46: 0/1; all exact p = 1.0000), yielding identical 5-seed summary rows. On supervised HSS-IAD, both Ablation B "
+            "and Custom 3-Layer CNN predict 0/437 defective images across all five seeds, producing identical McNemar comparisons "
+            "against CNN–ViT Fusion."
+        ),
+        sb=40, sa=20, bold_prefix="Note to Table 13.",
+    )
 
     # ---------------- SECTION 4.10 LIMITATIONS (old P211..P217) ----------------
     replace_paragraph_with_diff(ps[211], "4.10 Limitations", "Section 4.10 Heading (P211)", changelog)
@@ -2191,7 +2201,7 @@ def build_v12() -> None:
             f"or Transformer-free Ablation A ({fm('protocol_o','ablation_a')}%, 33.80 MiB, 9.12 ms E2E; Holm p = 1.00). Thus, "
             f"ResNet-50 backbone fine-tuning depth (conv1–layer3), rather than self-attention, drives classification accuracy on "
             f"this benchmark, while 15.52% (111/715) of official test images share near-duplicates with training (with clean versus "
-            f"full accuracy differing by 0.03–0.32 pp across pretrained models). Second, architectures diverge beyond clean "
+            f"full accuracy differing by 0.03–0.32 pp unrounded / 0.02–0.32 pp from rounded Table 3 means). Second, architectures diverge beyond clean "
             f"in-distribution testing: under σ = 0.10 Gaussian noise, pure DeiT-Small preserves "
             f"{rob['deit_small']['gauss_noise_0.10']['mean']:.2f}% accuracy versus {rob['cnn_vit']['gauss_noise_0.10']['mean']:.2f}% "
             f"for CNN–ViT Fusion; under cluster-grouped Protocol G (n = 1,103), ImageNet-pretrained ResNet, DeiT, and fusion "
@@ -2254,7 +2264,9 @@ def build_v12() -> None:
         (
             "All training, auditing, statistical, figure-generation, and table-reproduction scripts, YAML configurations, exact "
             "split manifests (Protocols O, F, G, and HSS-IAD), per-image test prediction CSVs for every model and seed, parameter "
-            "audit JSONs, and SHA-256 checkpoint checksums are publicly archived in the GitHub repository below:"
+            "audit JSONs, SHA-256 checkpoint checksums, and key Protocol O Seed-42 weights (< 100 MiB: ResNet-50 Matched, Ablation A, "
+            "Ablation B, CNN–ViT Fusion, DeiT-Small, ResNet-18, ResNet-50 L4-only, EfficientNet-B0, and RF-HOG) are publicly hosted "
+            "under checkpoints/protocol_o/ in the GitHub repository below:"
         ),
         "Data and Code Availability (P235)",
         changelog,
@@ -2262,12 +2274,12 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[236],
         (
-            "https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark — Complete PyTorch and scikit-learn "
-            "binary weights (11.46 GiB across 128 files, exceeding Git repository limits) are checksum-indexed in "
-            "checkpoints/SHA256SUMS.txt and are available from the corresponding author upon publication request. All manuscript "
-            "tables, confusion counts, and statistical summaries regenerate directly from the archived CSV predictions via "
-            "reproduce_tables.py and are audited against legacy checkpoints (legacy_audit_summary.json). The Dabhi dataset [26] "
-            "is publicly available on Kaggle, and HSS-IAD [45] is hosted by its original authors."
+            "https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark — Oversized binaries (> 100 MiB Git limit: "
+            "VGG-16, Custom CNN, SVM-HOG) and remaining seeds/protocols (128 total files, 11.46 GiB) are checksum-indexed in "
+            "checkpoints/SHA256SUMS.txt and available from the corresponding author upon request. All manuscript tables, confusion "
+            "counts, and statistical summaries regenerate directly from the archived CSV predictions via reproduce_tables.py and "
+            "are audited against legacy checkpoints (legacy_audit_summary.json). The Dabhi dataset [26] is publicly available on "
+            "Kaggle, and HSS-IAD [45] is hosted by its original authors."
         ),
         "Data and Code Availability URL & Note (P236)",
         changelog,
@@ -2324,7 +2336,7 @@ def build_v12() -> None:
 
         _wrap_elem_pair_landscape(ps[126]._element, doc.tables[1]._element)
         _wrap_elem_pair_landscape(t10_cap_p, t10_tbl_el)
-        _wrap_elem_pair_landscape(t13_cap_p, t13_tbl_el)
+        _wrap_elem_pair_landscape(t13_cap_p, t13_note_p)
 
     # Global post-pass: 12pt Times New Roman from Abstract onward (incl. ALL tables, keeping Title/Authors untouched)
     # and center-align ALL Figure X. and Table X. titles/captions
