@@ -1,0 +1,9 @@
+MIT License
+
+Copyright (c) 2026 Manuscript Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the source scripts, split manifests, configuration files, and evaluation outputs in this reproducibility repository to use, copy, modify, merge, publish, and distribute them subject to attribution.
+
+Third-Party Dataset Notice:
+- Dabhi Casting Product Image Dataset is distributed under Creative Commons CC BY-NC-ND 4.0 and is not redistributed here.
+- HSS-IAD Casting_class1-3 images are sourced from Wang et al. (IEEE ICME 2025, arXiv:2504.12689); users must verify upstream repository terms before redistribution.

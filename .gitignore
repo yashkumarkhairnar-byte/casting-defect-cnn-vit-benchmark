@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.joblib
+*.pkl
+results/hog_features_128.npz
+results/phase1_similarity_features.npz
+external_data/
+*.tmp
