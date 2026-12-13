@@ -114,13 +114,14 @@ def build_checkpoints_manifest(ckpt_dir_out: Path) -> int:
     (ckpt_dir_out / "SHA256SUMS.txt").write_text("".join(lines), encoding="utf-8")
 
     readme = (
-        "# Model Checkpoints Archive (Zenodo Hosting)\n\n"
+        "# Model Checkpoints Archive (SHA-256 Registry)\n\n"
         f"Total binary checkpoint size across all protocols and 5 seeds is "
         f"{sum(e[1] for e in entries) / (1024**3):.2f} GiB ({len(entries)} files), exceeding standard Git repository limits.\n"
-        "Full PyTorch `.pth` state dictionaries and scikit-learn `.joblib` artifacts are prepared for archival on Zenodo:\n\n"
-        "- GitHub Repository: `https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark`\n"
-        "- Zenodo Weights DOI: `[ZENODO DOI — to be added by authors]`\n"
-        "- Verify downloaded checkpoints against [`SHA256SUMS.txt`](SHA256SUMS.txt).\n"
+        "All training/evaluation scripts, split manifests, per-image prediction CSVs, statistical summaries, and checksums "
+        "are hosted publicly on GitHub; full binary `.pth`/`.joblib` weights can be requested from the corresponding author "
+        "or verified locally against `SHA256SUMS.txt`:\n\n"
+        "- GitHub Repository: https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark\n"
+        "- Verify checkpoints against [`SHA256SUMS.txt`](SHA256SUMS.txt).\n"
     )
     (ckpt_dir_out / "README.md").write_text(readme, encoding="utf-8")
     return len(entries)
@@ -129,8 +130,8 @@ def build_checkpoints_manifest(ckpt_dir_out: Path) -> int:
 def write_readme_and_license() -> None:
     readme = (
         "# Reproducibility Package — Casting Defect Classification (CNN–ViT Fusion Revision v12)\n\n"
-        "GitHub Repository: `https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark`  \n"
-        "Zenodo Weights DOI: `[ZENODO DOI — to be added by authors]`\n\n"
+        "GitHub Repository: https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark  \n"
+        "Binary Checkpoints: `checkpoints/SHA256SUMS.txt` indexes all 128 trained `.pth`/`.joblib` files (11.46 GiB; hosted via corresponding-author request due to Git size limits).\n\n"
         "## 1. Environment Setup\n"
         "Tested on Windows 11 with Python 3.14 / PyTorch 2.11.0+cu128 (`NVIDIA GeForce RTX 3050 Laptop GPU`, 4 GB VRAM).\n\n"
         "```powershell\n"

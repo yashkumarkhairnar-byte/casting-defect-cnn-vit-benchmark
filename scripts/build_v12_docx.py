@@ -5,6 +5,7 @@ import copy
 import csv
 import difflib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -762,25 +763,24 @@ def build_v12() -> None:
         r = by_pm[(proto, model)]
         return f"{float(r['accuracy_tci_low']):.2f}–{float(r['accuracy_tci_high']):.2f}%"
 
-    # ---------------- ABSTRACT (P006..P008) ----------------
+    def wilson_upper_pct(k: float, n: int, z: float = 1.959963984540054) -> float:
+        p = k / n
+        denom = 1.0 + z * z / n
+        center = (p + z * z / (2.0 * n)) / denom
+        half = z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n) / denom
+        return 100.0 * min(1.0, center + half)
+
+    # ---------------- ABSTRACT (P006..P008, ~248 words) ----------------
     replace_paragraph_with_diff(
         ps[6],
         (
-            "Automated visual inspection of cast components is critical for industrial quality assurance, where separating "
-            "defective from acceptable castings directly affects producer scrap and customer defect risk. We evaluate a "
-            "convolutional neural network–Vision Transformer (CNN–ViT) fusion classifier across three leakage-controlled "
-            "evaluation protocols of the public Casting Product Image Dataset of submersible pump impellers: Protocol O "
-            "(the official 715-image test folder paired with a cluster-grouped stratified 5,637/996 train/validation split "
-            "of the 6,633 training-folder images), Protocol F (604 non-duplicate test images remaining after removing 111 "
-            "test items with train-folder near-duplicates), and Protocol G (a 70/15/15 cluster-grouped re-split across all "
-            "7,348 images giving 5,142/1,103/1,103 train/validation/test images), together with cross-dataset generalization "
-            "on the external Heterogeneous Same-Sort Industrial Anomaly Detection (HSS-IAD) casting benchmark (1,309 training, "
-            "437 validation, 437 test images at 4.35% defect prevalence). The fusion architecture couples an ImageNet-1K "
-            "pretrained ResNet-50 backbone (conv1 to layer3) with a 1×1 channel projection, a verified-updated learned "
-            "positional embedding (196 tokens × 512 dimensions), a four-layer Transformer encoder, mean pooling, and a "
-            "two-layer classification head (21,909,826 total, trainable, and optimizer-updated parameters), benchmarked across "
-            "five random seeds (42–46) against a controlled ablation chain, matched-scope ResNet-50, standalone DeiT-Small, "
-            "five additional CNN/classical baselines, and test-time perturbation, calibration, and latency suites."
+            "Automated casting inspection requires reliable defect detection alongside controlled data splits and compute-aware "
+            "selection. We benchmark a CNN–Vision Transformer (CNN–ViT) classifier on the 7,348-image Dabhi pump-impeller dataset "
+            "across three protocols—Protocol O (official 715-image test set; group-stratified 5,637/996 train/validation split), "
+            "Protocol F (604 non-duplicate test images), and Protocol G (70/15/15 cluster-grouped 5,142/1,103/1,103 split)—plus "
+            "external HSS-IAD casting data (1,309/437/437; 4.35% defective). CNN–ViT (ResNet-50 conv1–layer3, 1×1 projection, "
+            "verified-updated positional embedding, four-layer Transformer, MLP; 21.91M parameters) is compared over five seeds "
+            "against Matched ResNet-50, two ablations, standalone DeiT-Small, and seven additional baselines."
         ),
         "Abstract (P006)",
         changelog,
@@ -788,30 +788,21 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[7],
         (
-            f"Under Protocol O (n = 715), matched end-to-end ResNet-50 ({fm('protocol_o','resnet50_matched')}%, 95% t-CI "
-            f"{ftci('protocol_o','resnet50_matched')}) and Ablation A without the Transformer or 1×1 projection "
-            f"({fm('protocol_o','ablation_a')}%, 8.81M parameters, 33.80 MiB) match or numerically exceed CNN–ViT Fusion "
-            f"({fm('protocol_o','cnn_vit')}%, F1 {fm('protocol_o','cnn_vit','f1')}%, 83.80 MiB) and standalone DeiT-Small "
-            f"({fm('protocol_o','deit_small')}%). Across all seven pre-specified paired exact McNemar comparisons, no difference "
-            f"reaches significance after Holm correction (all Holm-adjusted p >= {float(mc_pm[('protocol_o','cnn_vit','resnet50_matched')]['min_p_holm']):.3f}; "
-            f"CNN–ViT versus Ablation A: {float(mc_pm[('protocol_o','cnn_vit','ablation_a')]['mean_acc_diff_pp']):+.3f} percentage points, "
-            f"median exact p = {float(mc_pm[('protocol_o','cnn_vit','ablation_a')]['median_p_exact']):.2f}). Near-duplicate "
-            f"clustering shows 111/715 (15.52%) official test images share close similarity with training images, where leading "
-            f"pretrained models achieve 99.82%–100.00% versus {fm('protocol_f','cnn_vit')}%–{fm('protocol_f','resnet50_matched')}% "
-            f"on Protocol F clean test images (n = 604); on grouped Protocol G (n = 1,103), all ImageNet-pretrained models reach "
-            f"99.91%–99.96%, significantly outperforming the non-pretrained Custom 3-Layer CNN ({fm('protocol_g','custom_cnn')}%, "
-            f"p_Holm < 0.05 in 4/5 seeds). However, model architectures diverge markedly under distribution shift: under severe "
-            f"Gaussian noise (σ = 0.10), standalone DeiT-Small retains {rob['deit_small']['gauss_noise_0.10']['mean']:.2f}% "
-            f"accuracy versus {rob['cnn_vit']['gauss_noise_0.10']['mean']:.2f}% for CNN–ViT Fusion and "
-            f"{rob['resnet50_matched']['gauss_noise_0.10']['mean']:.2f}% for ResNet-50 (Matched). On RTX 3050 FP32 hardware, "
-            f"CNN–ViT Fusion measures {lat['cnn_vit']['end_to_end_median_ms']:.2f} ms end-to-end "
-            f"({lat['cnn_vit']['forward_median_ms']:.2f} ms forward) versus {lat['ablation_a']['end_to_end_median_ms']:.2f} ms "
-            f"for Ablation A and {lat['svm_hog']['end_to_end_median_ms']:.2f} ms for CPU SVM-HOG. On HSS-IAD, zero-shot "
-            f"transfer collapses near majority-class chance (53.12%–58.25%), whereas supervised fine-tuning succeeds for "
-            f"ResNet-50 (Matched) ({fm('hss_iad_supervised','resnet50_matched')}%, F1 {fm('hss_iad_supervised','resnet50_matched','f1')}%), "
-            f"CNN–ViT Fusion ({fm('hss_iad_supervised','cnn_vit')}%, F1 {fm('hss_iad_supervised','cnn_vit','f1')}%, Recall "
-            f"{fm('hss_iad_supervised','cnn_vit','recall')}%), and DeiT-Small ({fm('hss_iad_supervised','deit_small')}%, "
-            f"F1 {fm('hss_iad_supervised','deit_small','f1')}%) while Ablation B, Custom CNN, and HOG models collapse to 0% defect recall."
+            f"On Protocol O (n = 715), Matched ResNet-50 ({fm('protocol_o','resnet50_matched')}%, 95% t-CI "
+            f"{ftci('protocol_o','resnet50_matched')}) and Transformer-free Ablation A ({fm('protocol_o','ablation_a')}%, 8.81M "
+            f"parameters, {lat['ablation_a']['end_to_end_median_ms']:.2f} ms end-to-end) match or exceed CNN–ViT "
+            f"({fm('protocol_o','cnn_vit')}%, F1 {fm('protocol_o','cnn_vit','f1')}%, "
+            f"{lat['cnn_vit']['end_to_end_median_ms']:.2f} ms) and DeiT-Small ({fm('protocol_o','deit_small')}%), with no "
+            f"Holm-adjusted exact McNemar difference significant (all p >= "
+            f"{float(mc_pm[('protocol_o','cnn_vit','resnet50_matched')]['min_p_holm']):.3f}; CNN–ViT vs. Ablation A: "
+            f"{float(mc_pm[('protocol_o','cnn_vit','ablation_a')]['mean_acc_diff_pp']):+.3f} pp). Near-duplicates affect 111/715 "
+            f"(15.52%) official test images. On grouped Protocol G (n = 1,103), ImageNet-pretrained ResNet, DeiT, and fusion "
+            f"models reach 99.91%–99.96%; CNN–ViT outperforms Custom CNN ({fm('protocol_g','custom_cnn')}%) in 4/5 seeds "
+            f"(Holm p < 0.05). Under σ = 0.10 Gaussian noise, DeiT-Small retains {rob['deit_small']['gauss_noise_0.10']['mean']:.2f}% "
+            f"accuracy versus {rob['cnn_vit']['gauss_noise_0.10']['mean']:.2f}% for CNN–ViT. On HSS-IAD, zero-shot transfer collapses "
+            f"(53.12%–58.25%), whereas supervised ResNet-50 Matched ({fm('hss_iad_supervised','resnet50_matched')}%, F1 "
+            f"{fm('hss_iad_supervised','resnet50_matched','f1')}%) and CNN–ViT ({fm('hss_iad_supervised','cnn_vit')}%, F1 "
+            f"{fm('hss_iad_supervised','cnn_vit','f1')}%) outperform collapsed baselines (0% recall)."
         ),
         "Abstract (P007)",
         changelog,
@@ -819,11 +810,9 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[8],
         (
-            "Exploratory vanilla input-gradient saliency maps (verified by parameter-randomization sanity checks) provide "
-            "qualitative visualizations of pixel sensitivity across both predicted classes without defect-mask validation. "
-            "Together, these multi-seed, multi-protocol results show that Transformer fusion yields no accuracy gain over a "
-            "matched-backbone CNN on saturated impeller images, while revealing task-dependent regularization and robustness "
-            "differences across noise perturbations and severe class imbalance."
+            "Exploratory vanilla input-gradient saliency maps that passed parameter-randomization sanity checks provide "
+            "qualitative visualizations without defect masks. Backbone fine-tuning depth drives clean impeller accuracy, "
+            "while noise and class imbalance separate architectures."
         ),
         "Abstract (P008)",
         changelog,
@@ -897,13 +886,15 @@ def build_v12() -> None:
         (
             "Image-based casting-defect inspection is now dominated by deep learning. CNN-based inspection methods [9], transfer "
             "learning from ImageNet-pretrained networks [10, 14, 46–48], and dedicated hierarchical architectures such as HiDraNet "
-            "[8] have been applied to casting images. Related studies compare CNN families for casting classification [12, 13], "
-            "extend machine vision to die-cast and investment castings [11, 16], relate defect formation to microstructure [15], "
-            "and evaluate external heterogeneous anomaly benchmarks such as HSS-IAD [45]. Broader manufacturing applications "
-            "include predicting mechanical properties of large castings [23], analyzing continuous casting defects [24], and "
-            "evaluating machining performance in hardened-steel turning using machine learning [21]. On the Dabhi pump-impeller "
-            "benchmark [26], several prior studies already report accuracies above 98% (Section 4.8, Table 9), making outcomes "
-            "sensitive to duplicate leakage and evaluation protocol."
+            "[8] have been applied to casting images. Lightweight MobileNetV2 variants have likewise proved effective across both "
+            "four-class impeller inspection (98.17% [48]) and external textile pattern-recognition benchmarks (97.3% across 5,200 "
+            "regional embroidery images [50]). Related studies compare CNN families for casting classification [12, 13], extend "
+            "machine vision to die-cast and investment castings [11, 16], relate defect formation to microstructure [15], and "
+            "evaluate external heterogeneous anomaly benchmarks such as HSS-IAD [45]. Broader manufacturing applications include "
+            "predicting mechanical properties of large castings [23], analyzing continuous casting defects [24], and evaluating "
+            "machining performance in hardened-steel turning using machine learning [21]. On the Dabhi pump-impeller benchmark "
+            "[26], several prior studies already report accuracies above 98% (Section 4.8, Table 9), making outcomes sensitive "
+            "to duplicate leakage and evaluation protocol."
         ),
         "Section 1.1 Related Work (P020)",
         changelog,
@@ -943,13 +934,14 @@ def build_v12() -> None:
             "probability calibration, perturbation robustness, and cross-dataset validation; and (4) unmeasured end-to-end CPU/GPU "
             "inference latencies. We explicitly do not claim architectural novelty, as combining convolutional backbones with "
             "Transformer encoders is established in computer vision [19, 20, 28]. Instead, our contributions are empirical and "
-            "methodological: (i) auditing near-duplicate leakage across all 7,348 Dabhi images and establishing three clean "
-            "protocols (O, F, and G) alongside the external HSS-IAD benchmark [45]; (ii) conducting a matched-backbone ablation "
-            "chain (backbone-only Ablation A vs +1×1 projection Ablation B vs full CNN–ViT Fusion with verified-updated positional "
-            "embedding) plus parameter-matched standalone DeiT-Small across five seeds; (iii) providing multi-seed statistical, "
-            "perturbation-robustness, and calibration analyses showing cleanly where Transformer fusion helps (resisting "
-            "majority-class collapse on heavily imbalanced HSS-IAD) and where it does not (zero accuracy gain on Dabhi impellers, "
-            "and lower Gaussian-noise tolerance than pure DeiT-Small); (iv) quantifying end-to-end RTX 3050 GPU and CPU HOG "
+            "methodological: (i) auditing near-duplicate leakage across all 7,348 Dabhi images and establishing three "
+            "near-duplicate-audited protocols (O, F, and G) alongside the external HSS-IAD benchmark [45]; (ii) conducting a "
+            "matched-backbone ablation chain (backbone-only Ablation A vs +1×1 projection Ablation B vs full CNN–ViT Fusion with "
+            "verified-updated positional embedding) plus parameter-matched standalone DeiT-Small across five seeds; (iii) providing "
+            "multi-seed statistical, perturbation-robustness, and calibration analyses demonstrating where self-attention confers "
+            "noise tolerance (standalone DeiT-Small retaining 98.80% at σ = 0.10 Gaussian noise vs. 40.14%–51.07% for CNNs) versus "
+            "where full-backbone ResNet fine-tuning matches or exceeds fusion (Dabhi Protocols O/F/G and exploratory supervised "
+            "HSS-IAD runs where ResNet-50 Matched leads in F1 at 88.39%); (iv) quantifying end-to-end RTX 3050 GPU and CPU HOG "
             "latencies; and (v) releasing complete reproducible scripts, manifests, per-image predictions, and parameter audits."
         ),
         "Section 1.2 Research Gaps & Contributions (P024)",
@@ -960,13 +952,14 @@ def build_v12() -> None:
         (
             "Research objectives and questions. The practical motivation is to equip small and medium-sized foundries with "
             "transparent benchmarks balancing accuracy, robustness, and compute cost. Our five objectives are: (O1) auditing "
-            "data duplicates and evaluating 12 classifiers across Protocols O, F, G, and HSS-IAD over five seeds (42–46); "
+            "data duplicates and evaluating 12 classifiers across Protocols O and F, an 8-model core suite on cluster-grouped "
+            "Protocol G and supervised HSS-IAD, and all 10 deep models zero-shot on HSS-IAD over five seeds (42–46); "
             "(O2) isolating Transformer contribution via matched-scope ResNet-50, Ablation A, Ablation B, CNN–ViT Fusion, and "
             "DeiT-Small under programmatic parameter auditing; (O3) quantifying statistical uncertainty using 5-seed t-intervals, "
             "Wilson/Clopper–Pearson bounds, and Holm-adjusted exact McNemar tests; (O4) measuring GPU forward/end-to-end and CPU "
             "HOG inference latencies alongside perturbation robustness and selective-prediction calibration; and (O5) documenting "
             "exploratory input-gradient saliency maps with parameter-randomization sanity checks. Accordingly, we investigate: "
-            "(RQ1) Does CNN–ViT Fusion outperform matched CNN and standalone ViT baselines under leakage-controlled multi-seed "
+            "(RQ1) Does CNN–ViT Fusion outperform matched CNN and standalone ViT baselines under near-duplicate-audited multi-seed "
             "evaluation and external class imbalance? (RQ2) What computational, calibration, and noise-robustness trade-offs "
             "accompany fusion versus simpler CNN or ViT models? (RQ3) What do sanity-checked vanilla gradient saliency maps reveal "
             "when evaluated across balanced outcomes and full-class test averages?"
@@ -990,8 +983,8 @@ def build_v12() -> None:
             "leakage-controlled Protocols O, F, and G, external HSS-IAD data, and the corrected fusion architecture. Section 3 "
             "presents all 12 benchmark and ablation models, programmatic parameter audits, training configuration, statistical tests, "
             "latency/robustness/calibration protocols, and gradient-saliency sanity checks. Section 4 presents the multi-seed "
-            "experimental results (4.1–4.8), consolidated leakage/ablation/robustness/external analyses (4.9), and updated "
-            "limitations (4.10). Section 5 summarizes conclusions and future directions."
+            "experimental results (4.1–4.8), consolidated leakage/ablation/robustness/external analyses (4.9), and limitations "
+            "(4.10). Section 5 summarizes conclusions and future directions."
         ),
         "Section 1.2 Paper Organization (P029)",
         changelog,
@@ -1018,15 +1011,13 @@ def build_v12() -> None:
             "backbone with a four-layer Transformer encoder: (1) CNN Feature Extraction extracts a 14 × 14 × 1,024 feature map "
             "from conv1 through layer3 (conv4_x; 8,543,296 parameters) for 224 × 224 RGB-triplicate inputs; (2) Token Projection "
             "and Learned Positional Encoding apply a 1×1 Conv2d bottleneck (1,024 → 512 channels, 524,800 parameters), flatten to "
-            "196 spatial tokens of dimension 512, and add a learnable parameter tensor pos_embed of shape (1, 196, 512) "
-            "initialized from N(0, 0.02²) (100,352 parameters). Unlike an earlier implementation in which pos_embed was instantiated "
-            "lazily after optimizer construction—leaving its 100,352 weights frozen—the revised implementation registers pos_embed "
-            "explicitly in __init__ prior to optimizer initialization, verified programmatically at both best-checkpoint and final "
-            "epochs (all 21,909,826 parameters across 184 tensors confirmed trainable and actively updated; Section 4.9, Table 10); "
-            "(3) Vision Transformer Encoder applies four TransformerEncoderLayer blocks (8 heads, d_model = 512, FFN = 2,048, "
-            "GELU, dropout = 0.1; 12,609,536 parameters) [39]; and (4) Classification Head performs mean pooling across the "
-            "196 output tokens followed by Linear(512 → 256)–ReLU–Dropout(0.3)–Linear(256 → 2) (131,842 parameters) and softmax "
-            "normalization. Figure 1 illustrates the complete end-to-end evaluation pipeline."
+            "196 spatial tokens of dimension 512, and register a learnable parameter tensor pos_embed of shape (1, 196, 512) "
+            "initialized from N(0, 0.02²) (100,352 parameters) explicitly in __init__ prior to optimizer initialization, ensuring "
+            "that all 21,909,826 parameters across 184 tensors are trainable and actively updated during optimization (verified "
+            "programmatically in Section 4.9, Table 10); (3) Vision Transformer Encoder applies four TransformerEncoderLayer "
+            "blocks (8 heads, d_model = 512, FFN = 2,048, GELU, dropout = 0.1; 12,609,536 parameters) [39]; and (4) Classification "
+            "Head performs mean pooling across the 196 output tokens followed by Linear(512 → 256)–ReLU–Dropout(0.3)–Linear(256 → 2) "
+            "(131,842 parameters) and softmax normalization. Figure 1 illustrates the complete end-to-end evaluation pipeline."
         ),
         "Section 2.2 System Architecture (P036)",
         changelog,
@@ -1035,7 +1026,7 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[38],
         (
-            "Figure 1. End-to-end leakage-audited evaluation framework and CNN–ViT Fusion architecture detailing Protocols O, F, "
+            "Figure 1. End-to-end near-duplicate-audited evaluation framework and CNN–ViT Fusion architecture detailing Protocols O, F, "
             "and G, the 12-model controlled suite (including matched ResNet-50, Ablation A/B, and DeiT-Small), 5-seed statistical "
             "testing, robustness/latency profiling, external HSS-IAD evaluation, and sanity-checked gradient saliency."
         ),
@@ -1058,19 +1049,21 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[43],
         (
-            "Data-integrity audit and deduplicated indexing. During manuscript revision, auditing the original file-discovery scripts "
-            "showed that separate case-insensitive Windows globs (*.jpeg and *.JPEG) listed every disk image twice across training "
-            "(13,266 logged records) and testing (1,430 logged records) folders and allowed random splitting to leak identical "
-            "images across training and validation subsets. Wait—in the present study, all models were retrained from scratch using "
-            "a strictly deduplicated index keyed by os.path.normcase(os.path.realpath(path)) with hard assertions verifying "
-            "exactly 6,633 unique training-folder images (3,758 defective, 2,875 acceptable) and 715 unique test-folder images "
-            "(453 defective, 262 acceptable), with zero duplicate paths. Additionally, evaluating the saved legacy checkpoints directly "
-            "against the 715 unique test images confirmed an exact numerical match with every previously corrected test count "
-            "(CNN–ViT TP=452, FN=1, FP=0, TN=262; ResNet-50 FP=2, FN=2; McNemar b=3, c=0, exact p=0.25; Section 4.9)."
-        ).replace("Wait—in", "In"),
+            "Data-integrity audit, deduplicated indexing, and auxiliary folder verification. To prevent duplicate file enumeration "
+            "under case-insensitive Windows extensions (*.jpeg and *.JPEG), all models are trained and evaluated using a single "
+            "canonical index keyed by os.path.normcase(os.path.realpath(path)) with hard assertions verifying exactly 6,633 unique "
+            "training-folder images (3,758 defective, 2,875 acceptable) and 715 unique test-folder images (453 defective, 262 "
+            "acceptable), with zero duplicate paths. Auditing the auxiliary casting_512x512 folder packaged in the same Kaggle "
+            "archive (1,300 images: 781 defective, 519 acceptable) against the 7,348-image Dabhi 300×300 set yields ImageNet "
+            "ResNet-50 nearest-neighbor cosine similarity of mean = 0.9619 (median = 0.9685, minimum = 0.9076; all 1,300/1,300 "
+            "images >= 0.90), confirming it is a resized subset of the same pump-impeller collection rather than an independent "
+            "dataset. In addition, deterministic inference on saved archival baseline checkpoints over the 715 unique test images "
+            "provides an exact legacy verification record (CNN–ViT TP=452, FN=1, FP=0, TN=262; ResNet-50 FP=2, FN=2; McNemar b=3, "
+            "c=0, exact p=0.25; Section 4.9)."
+        ),
         "Section 2.3 Data Integrity (P043)",
         changelog,
-        bold_prefix="Data-integrity audit and deduplicated indexing.",
+        bold_prefix="Data-integrity audit, deduplicated indexing, and auxiliary folder verification.",
     )
     replace_paragraph_with_diff(
         ps[44],
@@ -1104,8 +1097,8 @@ def build_v12() -> None:
             "1,103 test (632 defective, 471 acceptable) images with programmatic assertions verifying zero path, SHA-256, or cluster "
             "overlap across subsets. Additionally, the external HSS-IAD casting dataset [45] (Casting_class1–3: 2,183 images at "
             "1024×1024 px, zero SHA-256 overlap with Dabhi, max cross-dataset ResNet-50 cosine similarity 0.8516) provides both "
-            "a 160-image zero-shot probe and a 60/20/20 stratified supervised split (1,309 train / 437 val / 437 test; 19 defective "
-            "and 418 acceptable in test = 4.35% defect prevalence)."
+            "a 160-image zero-shot probe (69 defective, 91 acceptable) and a 60/20/20 stratified supervised split (1,309 train: "
+            "1,256 acceptable / 53 defective = 23.7:1; 437 val and 437 test: 418 acceptable / 19 defective = 22.0:1, or 4.35% defect prevalence)."
         ),
         "Section 2.3 Protocols O, F, G & HSS-IAD (P045)",
         changelog,
@@ -1134,7 +1127,7 @@ def build_v12() -> None:
             "VGG-16, EfficientNet-B0, and last-stage ResNet-50 L4-only), a full-backbone ResNet-50 (Matched) baseline fine-tuned "
             "from conv1 to layer4, two intermediate ablations matching CNN–ViT's backbone adaptation scope without self-attention "
             "(Ablation A: layer3+GAP+MLP; Ablation B: layer3+1×1 projection+GAP+MLP), a parameter-matched standalone DeiT-Small "
-            "Vision Transformer [19] fully fine-tuned under the same protocol, and the revised CNN–ViT Fusion model."
+            "Vision Transformer [19] fully fine-tuned under the same protocol, and the CNN–ViT Fusion model."
         ),
         "Section 3 Overview (P049)",
         changelog,
@@ -1173,11 +1166,12 @@ def build_v12() -> None:
         (
             "All deep neural models share an identical training schedule: AdamW optimizer [36] (lr = 1×10⁻⁴, weight decay = 1×10⁻⁵, "
             "β = (0.9, 0.999)), cross-entropy loss, cosine annealing over T_max = 15 epochs, early stopping with patience 5 "
-            "monitored strictly on clean validation accuracy, no mixed precision, and effective batch size 32 (32×1 directly, or "
-            "16×2 gradient accumulation for CNN–ViT Fusion and VGG-16 on the 4 GB VRAM GPU). Every deep model and Random Forest "
-            "classifier was trained across five seeds (42, 43, 44, 45, 46) with Python, NumPy, PyTorch, CUDA, and DataLoader "
-            "generators seeded; cuDNN deterministic flags were enabled, while acknowledging residual non-determinism in GPU "
-            "atomic operations. SVM-HOG (deterministic QP solver with seed-42 Platt scaling) was evaluated once per protocol."
+            "monitored strictly on validation accuracy (unweighted validation accuracy on Dabhi and HSS-IAD), no mixed precision, and "
+            "effective batch size 32 (32×1 directly, or 16×2 gradient accumulation for CNN–ViT Fusion and VGG-16 on the 4 GB VRAM GPU; "
+            "model.train() remained active on each 16-image micro-batch, updating BatchNorm running statistics at size 16 vs. 32). "
+            "Every deep model and Random Forest classifier was trained across five seeds (42, 43, 44, 45, 46) with Python, NumPy, "
+            "PyTorch, CUDA, and DataLoader generators seeded; cuDNN deterministic flags were enabled, while acknowledging residual "
+            "non-determinism in GPU atomic operations. SVM-HOG (deterministic QP solver with seed-42 Platt scaling) was evaluated once per protocol."
         ),
         "Section 3.8 Training Protocol & Seeds (P075)",
         changelog,
@@ -1203,8 +1197,9 @@ def build_v12() -> None:
             "repeats, reporting both forward-only median (IQR) and full end-to-end median (IQR, including disk load, resize, and "
             "normalization). Classical SVM-HOG and RF-HOG latency and pickled .joblib footprints (200.41 MiB and 14.00 MiB) were "
             "measured end-to-end on CPU including 128 × 128 HOG feature extraction. Robustness was evaluated over all 5 seeds on "
-            "13 synthetic test-time corruptions (Gaussian noise σ ∈ {0.02, 0.05, 0.10}, Gaussian blur k ∈ {3, 5}, brightness ×0.7/1.3, "
-            "contrast ×0.7/1.3, rotation ±15°, JPEG q ∈ {50, 20}). Probability calibration was quantified using 15-bin Expected "
+            "13 synthetic test-time corruptions: additive Gaussian noise (σ ∈ {0.02, 0.05, 0.10} in [0, 1] pixel-intensity units "
+            "applied prior to ImageNet channel normalization and clamped to [0, 1]), Gaussian blur (k ∈ {3, 5}), brightness "
+            "×0.7/1.3, contrast ×0.7/1.3, rotation ±15°, and JPEG quality q ∈ {50, 20}. Probability calibration was quantified using 15-bin Expected "
             "Calibration Error (ECE), Brier score, negative log-likelihood (NLL), and validation-selected reject-option thresholds "
             "targeting 90%–99% coverage."
         ),
@@ -1255,7 +1250,7 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[85],
         (
-            "Figure 2. Architecture of the revised CNN–Vision Transformer Fusion model: 224×224×3 input processed by fine-tuned "
+            "Figure 2. Architecture of the CNN–Vision Transformer Fusion model: 224×224×3 input processed by fine-tuned "
             "ResNet-50 (conv1–layer3; 8,543,296 parameters) into a 14×14×1,024 tensor, 1×1 bottleneck projection (1,024→512; 524,800 "
             "parameters) producing 196 tokens × 512 dimensions, verified-updated learned positional embedding (100,352 parameters), "
             "4-layer Transformer encoder (8 heads, d=512, FFN=2,048; 12,609,536 parameters), mean pooling, and 512→256→2 MLP head "
@@ -1307,12 +1302,12 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[101],
         (
-            "Unlike the preliminary study, exact McNemar p-values are computed strictly per seed without pooling repeated-seed "
-            "predictions as independent samples. Seven pre-specified paired comparisons define our exploratory test family "
-            "(CNN–ViT vs. Ablation A, CNN–ViT vs. Ablation B, Ablation B vs. Ablation A, CNN–ViT vs. ResNet-50 Matched, CNN–ViT "
-            "vs. ResNet-50 L4-only, CNN–ViT vs. DeiT-Small, and CNN–ViT vs. Custom CNN), adjusted via the Holm–Bonferroni step-down "
-            "procedure [49] alongside mean paired accuracy differences (percentage points) and 5-seed t-CIs. As established by "
-            "Dietterich [33], non-significant p-values in small discordant sets do not prove statistical equivalence."
+            "Exact McNemar p-values are computed strictly per seed without pooling repeated-seed predictions as independent samples. "
+            "Seven paired comparisons defined for this exploratory analysis (CNN–ViT vs. Ablation A, CNN–ViT vs. Ablation B, "
+            "Ablation B vs. Ablation A, CNN–ViT vs. ResNet-50 Matched, CNN–ViT vs. ResNet-50 L4-only, CNN–ViT vs. DeiT-Small, "
+            "and CNN–ViT vs. Custom CNN) are adjusted via the Holm–Bonferroni step-down procedure [49] alongside mean paired accuracy "
+            "differences (percentage points) and 5-seed t-CIs. As established by Dietterich [33], non-significant p-values in "
+            "small discordant sets do not prove statistical equivalence."
         ),
         "Section 3.10 Holm Multiplicity & Exploratory Family (P101)",
         changelog,
@@ -1375,15 +1370,15 @@ def build_v12() -> None:
         ps[112],
         (
             f"Five-seed test accuracies on Protocol O (n = 715) across all 12 models are shown in Figure 4 and summarized for the "
-            f"eight deep-learning architectures in Table 1 (sorted descending by 5-seed mean accuracy, breaking ties by lower SD "
-            f"and higher ROC-AUC). Across the five random seeds, ResNet-50 (Matched) ({fm('protocol_o','resnet50_matched')}%, "
-            f"F1 {fm('protocol_o','resnet50_matched','f1')}%) and Ablation A without any Transformer encoder "
-            f"({fm('protocol_o','ablation_a')}%, 100.00% precision and specificity, 0 FP across all seeds) achieve the highest mean "
-            f"accuracy, followed closely by standalone DeiT-Small ({fm('protocol_o','deit_small')}%, SD 0.08%), Ablation B "
-            f"({fm('protocol_o','ablation_b')}%), and CNN–ViT Fusion ({fm('protocol_o','cnn_vit')}%, F1 "
-            f"{fm('protocol_o','cnn_vit','f1')}%). Figure 3 shows smooth convergence on leakage-free validation splits across the "
-            f"key architectures, with pretrained models reaching near-ceiling validation accuracy within 2–6 epochs and Custom CNN "
-            f"converging more gradually from random initialization."
+            f"eight top-ranked deep-learning architectures in Table 1 (sorted descending by 5-seed mean accuracy, breaking ties by "
+            f"higher F1, higher ROC-AUC, and model name; VGG-16 and EfficientNet-B0 appear in Table 2). Across the five random seeds, "
+            f"ResNet-50 (Matched) ({fm('protocol_o','resnet50_matched')}%, F1 {fm('protocol_o','resnet50_matched','f1')}%) and "
+            f"Ablation A without any Transformer encoder ({fm('protocol_o','ablation_a')}%, 100.00% precision and specificity, "
+            f"0 FP across all seeds) achieve the highest mean accuracy, followed closely by standalone DeiT-Small "
+            f"({fm('protocol_o','deit_small')}%, SD 0.08%), Ablation B ({fm('protocol_o','ablation_b')}%), and CNN–ViT Fusion "
+            f"({fm('protocol_o','cnn_vit')}%, F1 {fm('protocol_o','cnn_vit','f1')}%). Figure 3 shows smooth convergence on "
+            f"cluster-grouped validation splits across five key architectures, with pretrained models reaching near-ceiling "
+            f"validation accuracy within 2–6 epochs and Custom CNN converging more gradually from random initialization."
         ),
         "Section 4.1 Performance Overview (P112)",
         changelog,
@@ -1394,7 +1389,7 @@ def build_v12() -> None:
         ps[113]._element,
         ps[114]._element,
         (
-            "Figure 3. Training and clean group-aware validation convergence curves (5-seed Mean ± SD) on Protocol O for "
+            "Figure 3. Training and cluster-grouped validation convergence curves (5-seed Mean ± SD) on Protocol O for "
             "ResNet-50 (Matched), Ablation A (L3+GAP), CNN–ViT Fusion, DeiT-Small, and Custom 3-Layer CNN."
         ),
         changelog,
@@ -1402,11 +1397,10 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[115],
         (
-            "Table 1 ranks the eight deep classifiers across classification metrics, while Table 2 summarizes all 12 evaluated models "
-            "(including SVM-HOG, RF-HOG, Ablation A/B, ResNet-50 L4-only, and VGG-16) together with measured latency, programmatic "
-            "trainable/updated parameter counts, and checkpoint sizes. Unlike the preliminary unreplicated run—in which Custom CNN "
-            "reached 100.00% on a single seed—across five seeds Custom CNN averages 99.36 ± 0.32%, trailing all ImageNet-pretrained "
-            "ResNet and Transformer models."
+            "Table 1 ranks the eight top-performing deep classifiers across classification metrics, while Table 2 summarizes all 12 "
+            "evaluated models (including SVM-HOG, RF-HOG, Ablation A/B, ResNet-50 L4-only, VGG-16, and EfficientNet-B0) together "
+            "with measured latency, programmatic trainable/updated parameter counts, and checkpoint sizes. Across five seeds, "
+            "from-scratch Custom CNN averages 99.36 ± 0.32%, trailing the ImageNet-pretrained ResNet and Transformer models."
         ),
         "Section 4.1 Table 1/2 Bridge (P115)",
         changelog,
@@ -1414,7 +1408,7 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[117],
         (
-            "Table 1. Protocol O Test Performance Summary Across the Eight Deep Learning Models (n = 715 Unique Test Images; "
+            "Table 1. Protocol O Test Performance Summary Across the Eight Top-Ranked Deep Learning Models (n = 715 Unique Test Images; "
             "5-Seed Mean ± SD, Sorted by Accuracy Descending)"
         ),
         "Table 1 Caption (P117)",
@@ -1442,8 +1436,8 @@ def build_v12() -> None:
         (
             f"ResNet-50 (Matched) achieved {fm('protocol_o','resnet50_matched')}% accuracy (mean 0.2 FP, 1.4 FN per seed; recall "
             f"{fm('protocol_o','resnet50_matched','recall')}%), outperforming the partially frozen ResNet-50 (L4 only) baseline "
-            f"({fm('protocol_o','resnet50_last')}%, mean 0.2 FP, 3.2 FN). This confirms that earlier accuracy differences between "
-            f"CNN–ViT and ResNet-50 (L4 only) largely reflected deeper fine-tuning (conv1–layer3) rather than Transformer fusion."
+            f"({fm('protocol_o','resnet50_last')}%, mean 0.2 FP, 3.2 FN). This pattern is consistent with deeper backbone "
+            f"fine-tuning (conv1–layer3) rather than Transformer fusion accounting for the accuracy gap over L4-only ResNet-50."
         ),
         "Section 4.1 Matched vs L4-only ResNet-50 (P120)",
         changelog,
@@ -1485,7 +1479,7 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[128],
         (
-            f"As Table 2 demonstrates, five top pretrained models cluster within 0.20 percentage points on Protocol O "
+            f"As Table 2 demonstrates, six top-performing models cluster within 0.20 percentage points on Protocol O "
             f"(99.58%–99.78%), spanning ResNet-50 (Matched), Ablation A, DeiT-Small, Ablation B, CNN–ViT Fusion, and ResNet-18. "
             f"However, resource efficiency varies sharply: Ablation A achieves {fm('protocol_o','ablation_a')}% in "
             f"{lat['ablation_a']['end_to_end_median_ms']:.2f} ms end-to-end ({lat['ablation_a']['forward_median_ms']:.2f} ms "
@@ -1579,7 +1573,7 @@ def build_v12() -> None:
         ps[147],
         (
             "Table 4. Exploratory Per-Seed Exact Two-Sided McNemar Comparison Family (Protocol O, n = 715, 5 Seeds, "
-            "Holm-Adjusted across 7 Pre-Specified Pairs)"
+            "Holm-Adjusted across 7 Exploratory Pairs)"
         ),
         "Table 4 Caption (P147)",
         changelog,
@@ -1593,7 +1587,7 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[149],
         (
-            f"Table 4 shows that across all seven pre-specified Protocol O comparisons, discordant image counts remain small "
+            f"Table 4 shows that across all seven exploratory Protocol O comparisons, discordant image counts remain small "
             f"(mean b + c between 1.2 and 7.4 images out of 715), yielding zero Holm-significant differences at α = 0.05 across "
             f"all five seeds (lowest Holm-adjusted p = {float(mc_pm[('protocol_o','cnn_vit','resnet50_matched')]['min_p_holm']):.3f} "
             f"for CNN–ViT vs. ResNet-50 Matched). Specifically, CNN–ViT Fusion vs. Ablation A differs by "
@@ -1601,8 +1595,8 @@ def build_v12() -> None:
             f"(95% t-CI [{float(mc_pm[('protocol_o','cnn_vit','ablation_a')]['tci_acc_diff_low']):+.3f}, "
             f"{float(mc_pm[('protocol_o','cnn_vit','ablation_a')]['tci_acc_diff_high']):+.3f}] pp; mean discordances b=0.4 / c=1.6, "
             f"median exact p = 0.50, Holm p = 1.00), and CNN–ViT Fusion vs. Ablation B averages +0.000 pp (95% t-CI "
-            f"[-0.123, +0.123] pp; balanced mean b=0.8 / c=0.8, Holm p = 1.00). Against standalone DeiT-Small, CNN–ViT differs by "
-            f"-0.056 pp (95% t-CI [-0.254, +0.142] pp, Holm p = 1.00)."
+            f"[-0.123, +0.123] pp; symmetric mean b=0.8 / c=0.8 across 8 image-seed disagreements on Seeds 44–46, Holm p = 1.00). "
+            f"Against standalone DeiT-Small, CNN–ViT differs by -0.056 pp (95% t-CI [-0.254, +0.142] pp, Holm p = 1.00)."
         ),
         "Section 4.3 McNemar Table 4 Interpretation (P149)",
         changelog,
@@ -1612,9 +1606,9 @@ def build_v12() -> None:
         (
             "These results confirm quantitatively that on Dabhi pump-impeller images under Protocol O, adding the 1×1 channel "
             "reduction and 4-layer Transformer encoder provides no statistically detectable accuracy improvement over fine-tuning "
-            "ResNet-50 conv1–layer3 alone. Moreover, as discussed in Section 4.9, statistical power separates models clearly only "
-            "when evaluated under leakage-free cluster-grouped splitting (Protocol G, where CNN–ViT exceeds Custom CNN by "
-            "+1.03 pp, p_Holm < 0.05 in 4/5 seeds) or on severe class imbalance (HSS-IAD)."
+            "ResNet-50 conv1–layer3 alone. Moreover, as shown in Section 4.9 (Table 13), statistical power separates models clearly "
+            "when evaluated under cluster-grouped splitting (Protocol G, where CNN–ViT exceeds Custom CNN by +1.03 pp, p_Holm < 0.05 "
+            "in 4/5 seeds) or on severe class imbalance (HSS-IAD)."
         ),
         "Section 4.3 Power & Multi-protocol Contrast (P150)",
         changelog,
@@ -1751,10 +1745,12 @@ def build_v12() -> None:
         ps[175],
         (
             f"From a quality-control perspective, validation-calibrated selective prediction (abstaining on low-confidence borderline "
-            f"castings for human re-inspection) eliminates residual errors completely: setting the confidence threshold on Protocol O "
-            f"validation at a 95% target coverage yields {cal['cnn_vit']['selective']['0.95']['acc_mean']:.2f}% test accuracy "
-            f"(0.0 FP, 0.0 FN at {cal['cnn_vit']['selective']['0.95']['cov_mean']:.2f}% mean coverage) for CNN–ViT Fusion, "
-            f"Ablation A, ResNet-50 (Matched), and DeiT-Small (Section 4.9)."
+            f"castings for human re-inspection) yields zero errors among accepted test samples when targeting 95% coverage: "
+            f"setting the confidence threshold on Protocol O validation attains {cal['cnn_vit']['selective']['0.95']['acc_mean']:.2f}% "
+            f"accepted accuracy (0.0 FP, 0.0 FN) with {100.0 - cal['cnn_vit']['selective']['0.95']['cov_mean']:.2f}% of samples "
+            f"routed to manual review for CNN–ViT Fusion ({cal['cnn_vit']['selective']['0.95']['cov_mean']:.2f}% mean coverage), "
+            f"and {100.0 - cal['resnet50_matched']['selective']['0.95']['cov_mean']:.2f}%–{100.0 - cal['deit_small']['selective']['0.95']['cov_mean']:.2f}% "
+            f"routed for ResNet-50 (Matched) and DeiT-Small (Section 4.9)."
         ),
         "Section 4.5 Reject-Option Calibration (P175)",
         changelog,
@@ -1837,6 +1833,8 @@ def build_v12() -> None:
     )
     t8_changes = rebuild_existing_table(doc.tables[7], d["tables"]["table_8"], total_width_in=6.27, font_pt=12)
     changelog.append({"section": "Table 8 Cells", "old_preview": "v11 Table 8 (long speculative targets)", "new_preview": "v12 Table 8 (condensed 5-row empirical vs targets)", "deleted": t8_changes[:8]})
+    res_fn_up = wilson_upper_pct(float(by_pm[("protocol_o", "resnet50_matched")]["FN_mean"]), 453)
+    vit_fn_up = wilson_upper_pct(float(by_pm[("protocol_o", "cnn_vit")]["FN_mean"]), 453)
     replace_paragraph_with_diff(
         ps[197],
         (
@@ -1844,9 +1842,10 @@ def build_v12() -> None:
             f"GPU hardware, CNN–ViT Fusion ({lat['cnn_vit']['end_to_end_median_ms']:.2f} ms end-to-end, ~84.6 img/s), ResNet-50 "
             f"Matched ({lat['resnet50_matched']['end_to_end_median_ms']:.2f} ms, ~89.8 img/s), and Ablation A "
             f"({lat['ablation_a']['end_to_end_median_ms']:.2f} ms, ~109.6 img/s) satisfy illustrative sub-50 ms budgets with "
-            f"0.00%–0.08% false alarm rates and 0.31%–0.62% miss rates (though 95% confidence upper bounds on missed defect rates "
-            f"still extend to 1.24%–1.56% at n = 715). These offline figures remain conditional on host-GPU benchmarking and do "
-            f"not constitute factory-floor or regulatory qualification."
+            f"0.00%–0.08% false alarm rates and 0.31%–0.62% miss rates; however, because 95% Wilson upper bounds on missed defect "
+            f"rates span {res_fn_up:.2f}%–{vit_fn_up:.2f}% at n = 453 defective test images (above 1.0%), meeting the illustrative "
+            f"< 1.0% consumer-risk target is not statistically demonstrated at this sample size. All measurements remain "
+            f"host-GPU offline benchmarks rather than factory-floor qualification."
         ),
         "Section 4.7 Deployment Summary (P197)",
         changelog,
@@ -1864,9 +1863,10 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[199],
         (
-            "Practically, selection depends on foundry operating constraints: on balanced overhead imagery, Ablation A or ResNet-50 "
-            "(Matched) maximizes accuracy per millisecond and megabyte; under noisy acquisition or extreme defect rarity, "
-            "standalone DeiT-Small or CNN–ViT Fusion offers alternative robustness and class-imbalance behavior (Section 4.9)."
+            "Practically, selection depends on foundry operating constraints: on moderately balanced overhead imagery, Ablation A or "
+            "ResNet-50 (Matched) maximizes accuracy per millisecond and megabyte; under noisy acquisition, standalone DeiT-Small "
+            "offers the highest Gaussian-noise tolerance, whereas under extreme class imbalance on HSS-IAD, both ResNet-50 "
+            "(Matched) and CNN–ViT Fusion avoid majority-class collapse (Section 4.9)."
         ),
         "Section 4.7 Practical Guidance (P199)",
         changelog,
@@ -1915,8 +1915,8 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[208],
         (
-            "Two key conclusions follow from Table 9. First, prior reports of near-100% Dabhi accuracy are reproducible across seeds "
-            "without complex attention modules once standard residual backbones are adequately fine-tuned (Ablation A and "
+            "Two key conclusions follow from Table 9. First, accuracy comparable to prior high-scoring Dabhi reports is attainable "
+            "across seeds without complex attention modules once standard residual backbones are adequately fine-tuned (Ablation A and "
             "ResNet-50 Matched). Second, high clean Dabhi accuracy alone does not ensure robustness to acquisition noise or extreme "
             "imbalance—phenomena quantified explicitly in Section 4.9."
         ),
@@ -1961,13 +1961,15 @@ def build_v12() -> None:
         f"Near-Duplicate Audit and Cross-Protocol Evaluation (O, F, and G). Figure 13 shows the nearest-neighbor ResNet-50 cos8 "
         f"similarity distributions across train–train and test–train pairs together with model accuracy stratified by overlap. "
         f"Exact SHA-256 checksums plus cos8 >= 0.996 link {clust['test_with_train_neighbor']}/715 ({clust['test_with_train_neighbor_pct']:.2f}%) "
-        f"test images to training-folder items across 108 proxy clusters. Crucially, every ImageNet-pretrained CNN and CNN–ViT "
-        f"Fusion achieves 100.00 ± 0.00% accuracy on the 111 leaked test images across all five seeds (DeiT-Small: "
-        f"{leak_m['deit_small']['with_neighbor_acc_mean']:.2f}%), concentrating all pretrained errors exclusively in the 604 "
-        f"non-duplicate Protocol F test samples (ResNet-50 Matched and Ablation A: 99.74%; DeiT-Small: 99.64%; Ablation B and "
-        f"CNN–ViT Fusion: 99.54%; EfficientNet-B0: 97.02% vs. 99.10% leaked). Under full 70/15/15 cluster-grouped splitting "
-        f"(Protocol G, n = 1,103; Table 11), all pretrained networks maintain 99.91%–99.96% accuracy (0.4–1.0 mean errors), "
-        f"whereas non-pretrained Custom 3-Layer CNN drops from {fm('protocol_o','custom_cnn')}% (O) to {fm('protocol_g','custom_cnn')}% "
+        f"test images to training-folder items across 108 proxy clusters. On those 111 overlapping test images, all ResNet-family "
+        f"models, Ablations A/B, and CNN–ViT Fusion achieve 100.00 ± 0.00% across five seeds (DeiT-Small: "
+        f"{leak_m['deit_small']['with_neighbor_acc_mean']:.2f}%, VGG-16: {leak_m['vgg16']['with_neighbor_acc_mean']:.2f}%, "
+        f"EfficientNet-B0: {leak_m['efficientnet_b0']['with_neighbor_acc_mean']:.2f}%; Table 3), concentrating pretrained errors in "
+        f"the 604 non-duplicate Protocol F samples; however, because overlap affects only 15.52% of test images, clean versus full "
+        f"Protocol O accuracy differs by just 0.03–0.32 percentage points across pretrained models (with Custom CNN scoring 0.15 pp "
+        f"higher on the clean subset). Under full 70/15/15 cluster-grouped splitting (Protocol G, n = 1,103; Tables 11 and 13), "
+        f"ImageNet-pretrained ResNet, DeiT, and fusion networks maintain 99.91%–99.96% accuracy (0.4–1.0 mean errors), whereas "
+        f"non-pretrained Custom 3-Layer CNN drops from {fm('protocol_o','custom_cnn')}% (O) to {fm('protocol_g','custom_cnn')}% "
         f"(G, 12.0 ± 4.5 errors), giving CNN–ViT Fusion a statistically significant +1.03 pp advantage over Custom CNN "
         f"(95% t-CI [+0.57, +1.50] pp; Holm p < 0.05 in 4/5 seeds; median Holm p = 0.0117). Classical RF-HOG similarly declines "
         f"from 96.70% (O) to {fm('protocol_g','rf_hog')}% (G).",
@@ -1976,7 +1978,7 @@ def build_v12() -> None:
     anchor_49 = insert_new_figure_after(
         doc, anchor_49, FIG_DIR / "fig13_near_dup_leakage.png",
         (
-            "Figure 13. Phase 1 near-duplicate audit: (top) train–train vs. test–train max dihedral ResNet-50 cosine similarity "
+            "Figure 13. Near-duplicate similarity audit: (top) train–train vs. test–train max dihedral ResNet-50 cosine similarity "
             "highlighting exact/augmented overlap above cos8 = 0.996 (111/715 test images = 15.52%); (bottom) Protocol O test "
             "accuracy decomposed into near-duplicate items (n = 111) versus clean Protocol F items (n = 604)."
         ),
@@ -1991,8 +1993,11 @@ def build_v12() -> None:
         f"99.74% (F), and 99.96% (G); adding 1×1 channel compression (Ablation B, 9.20M params) yields 99.61% (O), 99.54% (F), "
         f"and 99.96% (G); and appending the 4-layer Transformer + positional embedding (CNN–ViT Fusion, 21.91M params) yields "
         f"99.61% (O), 99.54% (F), and 99.95% (G), matching standalone DeiT-Small (99.66% O / 99.91% G) and ResNet-50 Matched "
-        f"(99.78% O / 99.95% G). On Dabhi pump impellers, therefore, fine-tuning depth (conv1–layer3 vs. layer4-only) accounts "
-        f"for the accuracy gain, whereas the Transformer encoder adds compute without improving classification.",
+        f"(99.78% O / 99.95% G). Despite Ablation B and CNN–ViT Fusion sharing identical Protocol O pooled counts (14 FN, 0 FP "
+        f"over 5 seeds), audit of per-image prediction CSVs confirms distinct decision behavior: Seeds 44, 45, and 46 disagree "
+        f"on 2, 3, and 3 test images, respectively (symmetric mean b = c = 0.8, max |Δp| = 0.8518), and diverge sharply on "
+        f"HSS-IAD. On Dabhi pump impellers, therefore, fine-tuning depth (conv1–layer3 vs. layer4-only) accounts for the accuracy "
+        f"gain, whereas the Transformer encoder adds compute without improving classification.",
         bold_prefix="Programmatic Parameter Audit and Controlled Ablation Chain.",
     )
     t10_cap_p = add_para_to_49(
@@ -2049,26 +2054,30 @@ def build_v12() -> None:
         width_in=6.27,
     )
     add_para_to_49(
-        f"External Generalization on HSS-IAD (Casting_class1–3). To address single-benchmark saturation, Table 12 and Figure 16 "
-        f"evaluate both zero-shot cross-domain transfer from Dabhi-trained models (160-image balanced HSS-IAD probe: 69 defective, "
-        f"91 acceptable) and native supervised 5-seed training under HSS-IAD's severe 23.7:1 class imbalance (1,309 train / 437 val "
-        f"/ 437 test; only 19 test defects = 4.35%). Under zero-shot transfer, all ten models collapse near the 56.88% majority "
-        f"class (53.12%–58.25% accuracy, ROC-AUC 0.517–0.623), confirming that single-domain Dabhi weights do not transfer without "
-        f"adaptation across cameras, part geometries, and defect typologies. Under supervised HSS-IAD fine-tuning, standard cross-entropy "
-        f"training causes classical SVM-HOG and RF-HOG, from-scratch Custom CNN, and bottlenecked Ablation B (5/5 seeds) to "
-        f"collapse completely to majority-class prediction (95.65% accuracy, 0.00% defect recall, 0.00% F1), while Ablation A "
-        f"converges in only 3/5 seeds (49.28 ± 45.21% F1). In contrast, ResNet-50 (Matched) achieves the highest overall F1 and "
-        f"accuracy ({fm('hss_iad_supervised','resnet50_matched')}%, F1 {fm('hss_iad_supervised','resnet50_matched','f1')}%, Recall "
-        f"{fm('hss_iad_supervised','resnet50_matched','recall')}%, AUC 0.9983), CNN–ViT Fusion converges across all 5 seeds with "
-        f"the highest mean defect recall ({fm('hss_iad_supervised','cnn_vit')}%, Recall {fm('hss_iad_supervised','cnn_vit','recall')}%, "
-        f"F1 {fm('hss_iad_supervised','cnn_vit','f1')}%, AUC 0.9977; beating Ablation B and Custom CNN by +2.75 pp, 95% t-CI "
-        f"[+1.68, +3.81] pp, Holm p < 0.05 in 2/5 seeds), and DeiT-Small reaches {fm('hss_iad_supervised','deit_small')}% "
-        f"(F1 {fm('hss_iad_supervised','deit_small','f1')}%, AUC 0.9890). Thus, while redundant on clean balanced Dabhi "
-        f"images, richer global/full-backbone architectures resist optimization collapse under extreme defect scarcity.",
+        f"External Generalization on HSS-IAD (Casting_class1–3). To move beyond single-benchmark saturation, Table 12, Table 13, "
+        f"and Figure 16 evaluate both zero-shot cross-domain transfer from Dabhi-trained models (160-image HSS-IAD probe: 69 "
+        f"defective, 91 acceptable; 56.88% majority class) and native supervised 5-seed training under HSS-IAD's severe class "
+        f"imbalance (23.7:1 in training: 1,256 acceptable / 53 defective; 22.0:1 in validation and test: 418 acceptable / 19 "
+        f"defective = 4.35% defect prevalence). Under zero-shot transfer, all ten deep models collapse near the 56.88% majority "
+        f"baseline (53.12%–58.25% accuracy, ROC-AUC 0.517–0.623), confirming that single-domain Dabhi weights do not transfer "
+        f"without adaptation across cameras, part geometries, and defect typologies. Under supervised HSS-IAD fine-tuning, "
+        f"checkpoints were selected by unweighted validation accuracy—on which a majority-class classifier already scores "
+        f"418/437 = 95.65%—rendering these imbalanced comparisons exploratory. Under this standard unweighted cross-entropy "
+        f"protocol, classical SVM-HOG and RF-HOG, from-scratch Custom CNN, and bottlenecked Ablation B (5/5 seeds) collapse to "
+        f"majority-class prediction (95.65% accuracy, 0.00% defect recall, 0.00% F1), while Ablation A converges in 3/5 seeds "
+        f"(49.28 ± 45.21% F1). In contrast, ResNet-50 (Matched) achieves the highest overall accuracy and F1 "
+        f"({fm('hss_iad_supervised','resnet50_matched')}%, F1 {fm('hss_iad_supervised','resnet50_matched','f1')}%, Recall "
+        f"{fm('hss_iad_supervised','resnet50_matched','recall')}%, AUC 0.9983), CNN–ViT Fusion reaches "
+        f"{fm('hss_iad_supervised','cnn_vit')}% accuracy with the highest mean defect recall "
+        f"({fm('hss_iad_supervised','cnn_vit','recall')}% recall, F1 {fm('hss_iad_supervised','cnn_vit','f1')}%, AUC 0.9977; "
+        f"beating Ablation B and Custom CNN by +2.75 pp, 95% t-CI [+1.68, +3.81] pp, Holm p < 0.05 in 2/5 seeds; Table 13), and "
+        f"DeiT-Small reaches {fm('hss_iad_supervised','deit_small')}% (F1 {fm('hss_iad_supervised','deit_small','f1')}%, AUC 0.9890). "
+        f"Because ResNet-50 (Matched) achieves higher F1 without self-attention, avoiding majority-class collapse reflects "
+        f"full-backbone transfer capacity rather than a specific Transformer effect.",
         bold_prefix="External Generalization on HSS-IAD (Casting_class1–3).",
     )
     add_para_to_49(
-        "Table 12. External Validation on HSS-IAD (Casting_class1–3 [45]): Zero-Shot Transfer Accuracy (n = 160) and Supervised Fine-Tuning Performance (n = 437, 4.35% Defect Prevalence; 5-Seed Mean ± SD)",
+        "Table 12. External Validation on HSS-IAD (Casting_class1–3 [45]): Zero-Shot Transfer Across All Ten Deep Models (n = 160) and Supervised Fine-Tuning Performance (n = 437, 4.35% Defect Prevalence; 5-Seed Mean ± SD)",
         align="center", sb=100, sa=60, sz=24
     )
     anchor_49 = insert_new_table_after(
@@ -2084,13 +2093,22 @@ def build_v12() -> None:
         ),
         width_in=6.4,
     )
+    t13_cap_p = add_para_to_49(
+        "Table 13. Exploratory Per-Seed Exact Two-Sided McNemar Tests on Cluster-Grouped Protocol G (n = 1,103) and Supervised HSS-IAD (n = 437) Across Five Seeds",
+        align="center", sb=100, sa=60, sz=24
+    )
+    anchor_49 = insert_new_table_after(
+        anchor_49, d["tables"]["table_13"], doc.tables[0]._element, total_width_in=10.5, font_pt=12,
+        col_weights=[1.25, 2.15, 0.80, 1.40, 1.05, 0.85, 1.30, 1.70], lr_dxa=28, tb_dxa=16
+    )
+    t13_tbl_el = anchor_49
 
     # ---------------- SECTION 4.10 LIMITATIONS (old P211..P217) ----------------
     replace_paragraph_with_diff(ps[211], "4.10 Limitations", "Section 4.10 Heading (P211)", changelog)
     replace_paragraph_with_diff(
         ps[212],
         (
-            "Several limitations qualify these revised findings. First, although external HSS-IAD castings [45] were added to "
+            "Several limitations qualify these findings. First, although external HSS-IAD castings [45] were added to "
             "complement Dabhi [26], HSS-IAD features a different camera/background distribution with only 19 test defects (4.35% "
             "prevalence) and no explicit repository license file alongside its ICME 2025 release; both datasets remain offline "
             "laboratory collections rather than live production-line image streams."
@@ -2103,10 +2121,10 @@ def build_v12() -> None:
         (
             "Second, physical-part identities are unrecorded in Dabhi [26]; our cos8 >= 0.996 connected components serve strictly "
             "as a visual similarity proxy and cannot guarantee absence of subtler multi-view variants of identical impellers across "
-            "splits. Meanwhile, our evaluation uses standardized AdamW + cosine settings across all models without per-architecture "
-            "hyperparameter tuning, imbalance-weighted loss functions on HSS-IAD, or mixed-precision acceleration; micro-batch "
-            "16 × 2 gradient accumulation was applied to CNN–ViT Fusion and VGG-16 to satisfy the 4 GB VRAM constraint while "
-            "preserving an effective batch size of 32."
+            "splits. Meanwhile, our evaluation uses standardized AdamW + cosine settings, unweighted validation-accuracy checkpoint "
+            "selection (rendering supervised HSS-IAD results exploratory where majority prediction achieves 95.65%), and no "
+            "mixed-precision acceleration; micro-batch 16 × 2 accumulation was used for CNN–ViT Fusion and VGG-16 with model.train() "
+            "active, updating BatchNorm running statistics over 16-image micro-batches rather than 32-image batches as in Ablations A and B."
         ),
         "Section 4.10 Limitations 2 (P213)",
         changelog,
@@ -2167,21 +2185,23 @@ def build_v12() -> None:
         ps[221],
         (
             f"Three substantive empirical conclusions emerge. First, on saturated overhead pump-impeller castings (Protocol O, n = 715), "
-            f"fixing the positional embedding so all 21,909,826 parameters update and controlling validation duplicates yields "
-            f"{fm('protocol_o','cnn_vit')}% accuracy for CNN–ViT Fusion—statistically indistinguishable from matched ResNet-50 "
-            f"({fm('protocol_o','resnet50_matched')}%), standalone DeiT-Small ({fm('protocol_o','deit_small')}%), and Transformer-free "
-            f"Ablation A ({fm('protocol_o','ablation_a')}%, 33.80 MiB, 9.12 ms E2E; Holm p = 1.00). Thus, ResNet-50 backbone "
-            f"fine-tuning depth (conv1–layer3), rather than self-attention, drives classification accuracy on this benchmark, while "
-            f"near-duplicate overlap inflates test performance across 15.52% of official test samples. Second, architectures "
-            f"diverge substantially beyond clean in-distribution testing: under σ = 0.10 Gaussian noise, pure DeiT-Small preserves "
+            f"with all 21,909,826 parameters (including learned positional embeddings) updated under cluster-grouped validation "
+            f"splitting, CNN–ViT Fusion achieves {fm('protocol_o','cnn_vit')}% accuracy—showing no statistically detectable difference "
+            f"from Matched ResNet-50 ({fm('protocol_o','resnet50_matched')}%), standalone DeiT-Small ({fm('protocol_o','deit_small')}%), "
+            f"or Transformer-free Ablation A ({fm('protocol_o','ablation_a')}%, 33.80 MiB, 9.12 ms E2E; Holm p = 1.00). Thus, "
+            f"ResNet-50 backbone fine-tuning depth (conv1–layer3), rather than self-attention, drives classification accuracy on "
+            f"this benchmark, while 15.52% (111/715) of official test images share near-duplicates with training (with clean versus "
+            f"full accuracy differing by 0.03–0.32 pp across pretrained models). Second, architectures diverge beyond clean "
+            f"in-distribution testing: under σ = 0.10 Gaussian noise, pure DeiT-Small preserves "
             f"{rob['deit_small']['gauss_noise_0.10']['mean']:.2f}% accuracy versus {rob['cnn_vit']['gauss_noise_0.10']['mean']:.2f}% "
-            f"for CNN–ViT Fusion; under cluster-grouped Protocol G (n = 1,103), all ImageNet-pretrained backbones reach 99.91%–99.96% "
-            f"while from-scratch Custom CNN falls to {fm('protocol_g','custom_cnn')}% (p_Holm < 0.05 in 4/5 seeds). Third, "
-            f"zero-shot Dabhi models fail on external HSS-IAD castings (53.12%–58.25%), and under supervised 4.35% defect "
-            f"prevalence, CNN–ViT Fusion ({fm('hss_iad_supervised','cnn_vit')}%, F1 {fm('hss_iad_supervised','cnn_vit','f1')}%, "
-            f"Recall {fm('hss_iad_supervised','cnn_vit','recall')}%) and ResNet-50 Matched ({fm('hss_iad_supervised','resnet50_matched')}%, "
-            f"F1 {fm('hss_iad_supervised','resnet50_matched','f1')}%) maintain reliable minority-defect detection while bottlenecked "
-            f"Ablation B, Custom CNN, and classical HOG models collapse to zero defect recall."
+            f"for CNN–ViT Fusion; under cluster-grouped Protocol G (n = 1,103), ImageNet-pretrained ResNet, DeiT, and fusion "
+            f"models reach 99.91%–99.96% while from-scratch Custom CNN falls to {fm('protocol_g','custom_cnn')}% (CNN–ViT vs. Custom "
+            f"CNN Holm p < 0.05 in 4/5 seeds). Third, zero-shot Dabhi models collapse on external HSS-IAD castings (53.12%–58.25%), "
+            f"whereas under exploratory supervised training at 4.35% defect prevalence, ResNet-50 Matched "
+            f"({fm('hss_iad_supervised','resnet50_matched')}%, F1 {fm('hss_iad_supervised','resnet50_matched','f1')}%) and CNN–ViT "
+            f"Fusion ({fm('hss_iad_supervised','cnn_vit')}%, F1 {fm('hss_iad_supervised','cnn_vit','f1')}%, Recall "
+            f"{fm('hss_iad_supervised','cnn_vit','recall')}%) avoid majority-class collapse while bottlenecked Ablation B, "
+            f"Custom CNN, and classical HOG models fall to zero defect recall."
         ),
         "Section 5 Conclusion Main (P221)",
         changelog,
@@ -2216,16 +2236,25 @@ def build_v12() -> None:
         changelog,
     )
 
+    # Authors' Contributions initials AD (P229)
+    replace_paragraph_with_diff(
+        ps[229],
+        (
+            "All authors contributed to the study conception and design. Material preparation, data collection and analysis were "
+            "performed by NA, YK, AD, and SS. The first draft of the manuscript was written by NA, YK, AD and SS and all authors "
+            "commented on previous versions of the manuscript. All authors read and approved the final manuscript."
+        ),
+        "Authors' Contributions (Initials AD fix, P229)",
+        changelog,
+    )
+
     # ---------------- DATA AVAILABILITY & SUPPLEMENTARY (P235..P238) ----------------
     replace_paragraph_with_diff(
         ps[235],
         (
             "All training, auditing, statistical, figure-generation, and table-reproduction scripts, YAML configurations, exact "
             "split manifests (Protocols O, F, G, and HSS-IAD), per-image test prediction CSVs for every model and seed, parameter "
-            "audit JSONs, SHA-256 checkpoint checksums, and trained weights are archived for open reproducibility at GitHub "
-            "(https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark) and Zenodo ([ZENODO DOI — to be added by "
-            "authors]). The Dabhi Casting Product Image Dataset is publicly available "
-            "on Kaggle [26], and HSS-IAD [45] is publicly hosted by its original authors."
+            "audit JSONs, and SHA-256 checkpoint checksums are publicly archived in the GitHub repository below:"
         ),
         "Data and Code Availability (P235)",
         changelog,
@@ -2233,11 +2262,14 @@ def build_v12() -> None:
     replace_paragraph_with_diff(
         ps[236],
         (
-            "All statistical summaries, paired McNemar tables, confusion counts, and manuscript tables are generated "
-            "programmatically from the archived per-image prediction CSVs via reproduce_tables.py and audited against the saved "
-            "legacy checkpoints (legacy_audit_summary.json)."
+            "https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark — Complete PyTorch and scikit-learn "
+            "binary weights (11.46 GiB across 128 files, exceeding Git repository limits) are checksum-indexed in "
+            "checkpoints/SHA256SUMS.txt and are available from the corresponding author upon publication request. All manuscript "
+            "tables, confusion counts, and statistical summaries regenerate directly from the archived CSV predictions via "
+            "reproduce_tables.py and are audited against legacy checkpoints (legacy_audit_summary.json). The Dabhi dataset [26] "
+            "is publicly available on Kaggle, and HSS-IAD [45] is hosted by its original authors."
         ),
-        "Data and Code Availability Note (P236)",
+        "Data and Code Availability URL & Note (P236)",
         changelog,
     )
     replace_paragraph_with_diff(
@@ -2257,10 +2289,11 @@ def build_v12() -> None:
         "Gupta, R., Anand, V., Gupta, S., & Koundal, D. (2023). Deep learning model for defect analysis in industry using casting images. Expert Systems with Applications, 232, 120758. https://doi.org/10.1016/j.eswa.2023.120758",
         "Sambandam, S. G., Purushothaman, R., Baig, R. U., Javed, S., Hoang, V. T., & Tran-Trung, K. (2023). Intelligent surface defect detection for submersible pump impeller using MobileNet V2 architecture. The International Journal of Advanced Manufacturing Technology, 124(10), 3519–3532. https://doi.org/10.1007/s00170-022-10386-x",
         "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65–70. https://doi.org/10.2307/4615733",
+        "Khan, A. S., & Zhang, J. (2026). Lightweight AI for cultural pattern recognition: Safeguarding South Asian regional embroidery heritage. Artificial Intelligence and Applications. https://doi.org/10.47852/aiabonview62027236",
     ]
     append_references(doc, ps[286], new_refs, changelog)
 
-    # Wrap wide multi-col tables Table 2 and Table 10 on dedicated A4 Landscape pages (0.55" margins -> 10.59" usable width)
+    # Wrap wide multi-col tables Table 2, Table 10, and Table 13 on dedicated A4 Landscape pages (0.55" margins -> 10.59" usable width)
     base_sect = doc.element.body.find(qn("w:sectPr"))
     if base_sect is not None:
         def _wrap_elem_pair_landscape(cap_el: OxmlElement, tbl_el: OxmlElement) -> None:
@@ -2291,6 +2324,7 @@ def build_v12() -> None:
 
         _wrap_elem_pair_landscape(ps[126]._element, doc.tables[1]._element)
         _wrap_elem_pair_landscape(t10_cap_p, t10_tbl_el)
+        _wrap_elem_pair_landscape(t13_cap_p, t13_tbl_el)
 
     # Global post-pass: 12pt Times New Roman from Abstract onward (incl. ALL tables, keeping Title/Authors untouched)
     # and center-align ALL Figure X. and Table X. titles/captions
@@ -2386,7 +2420,7 @@ def build_v12() -> None:
         "",
         "Every inserted or modified span in `Manuscript_v12_highlighted.docx` is highlighted yellow (`w:highlight w:val=\"yellow\"`), "
         "including changed tokens inside OMML equations (`P052`), modified/new table cells (`Tables 1–12`), replaced/new figure captions (`Figures 1–16`), "
-        "newly inserted Section 4.9, and appended References `[42–49]`. Original references `[1–41]` were left unrenumbered.",
+        "newly inserted Section 4.9, and appended References `[42–50]`. Original references `[1–41]` were left unrenumbered.",
         "",
         "## Explicitly Removed Elements & Template Remnants",
         "",

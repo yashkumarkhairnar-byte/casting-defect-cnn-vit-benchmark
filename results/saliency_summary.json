@@ -30,9 +30,9 @@
     "test/ok_front/cast_ok_0_6682.jpeg"
   ],
   "adebayo_sanity_check_n50": {
-    "head_randomized_spearman_mean": 0.6792,
-    "head_randomized_spearman_sd": 0.1518,
-    "head_randomized_ssim_mean": 0.6828,
+    "head_randomized_spearman_mean": 0.5773,
+    "head_randomized_spearman_sd": 0.1418,
+    "head_randomized_ssim_mean": 0.6265,
     "full_randomized_spearman_mean": 0.044,
     "full_randomized_spearman_sd": 0.076,
     "full_randomized_ssim_mean": 0.1102

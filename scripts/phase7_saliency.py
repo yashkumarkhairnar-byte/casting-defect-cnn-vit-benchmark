@@ -192,6 +192,7 @@ def main():
     # Adebayo et al. (2018) cascading randomization sanity check on 50 stratified random images (25 def, 25 ok)
     sample_50 = all_def[:25] + all_ok[:25]
     # 1. Head-only randomization
+    torch.manual_seed(998)
     model_head = build_model(args.model, pretrained=False)
     model_head.load_state_dict(torch.load(ckpt, map_location=device, weights_only=False))
     for m in model_head.classifier.modules():

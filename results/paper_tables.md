@@ -102,7 +102,7 @@
 | Metric | CNN-ViT Fusion (5-Seed) | Matched ResNet-50 / Abl. A | Illustrative Target | Assessment |
 |---|---|---|---|---|
 | Producer's Risk (FP Rate) | 0.00% (0.0/262) | 0.08% / 0.00% | < 2.0% | Met in offline test |
-| Consumer's Risk (FN Rate) | 0.62% (2.8/453) | 0.31% / 0.35% | < 1.0% | Met (point est.; n=715 CI up to 1.24%–1.56%) |
+| Consumer's Risk (FN Rate) | 0.62% (2.8/453) | 0.31% / 0.35% | < 1.0% | Not demonstrated (95% CI up to 1.39%–1.86%) |
 | Precision / Recall | 100.00% / 99.38% | 99.96% / 99.69% | > 98% / > 95% | Met in offline test |
 | Measured E2E Latency (RTX 3050) | 11.82 ms (IQR 0.71) | 11.13 / 9.12 ms | < 50 ms | Met on host GPU; edge untested |
 | Checkpoint Footprint | 83.80 MiB | 90.00 / 33.80 MiB | Target RAM | Edge RAM untested |
@@ -155,3 +155,23 @@
 | Ablation B (L3+1x1) | 57.00 ± 0.28 | 0.623 ± 0.016 | 95.65 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.9342 ± 0.0297 |
 | Custom 3-Layer CNN | 53.12 ± 2.69 | 0.517 ± 0.010 | 95.65 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.8870 ± 0.0318 |
 | RF-HOG | N/A | N/A | 95.65 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.7945 ± 0.0335 |
+| VGG-16 | 58.25 ± 1.49 | 0.530 ± 0.010 | Not tuned | Not tuned | Not tuned | Not tuned |
+| ResNet-50 (L4 only) | 57.88 ± 1.30 | 0.574 ± 0.031 | Not tuned | Not tuned | Not tuned | Not tuned |
+| ResNet-18 | 56.88 ± 0.00 | 0.566 ± 0.016 | Not tuned | Not tuned | Not tuned | Not tuned |
+| EfficientNet-B0 | 55.50 ± 0.68 | 0.537 ± 0.012 | Not tuned | Not tuned | Not tuned | Not tuned |
+
+## table_13
+| Protocol | Comparison (M1 vs M2) | ΔAcc Mean (pp) | 95% t-CI ΔAcc | Mean b / c (M1+ / M2+) | Median Exact p | Min–Max Exact p | Median (Min) Holm p [Sig/5] |
+|---|---|---|---|---|---|---|---|
+| Protocol G (n=1,103) | Ablation B (L3+1x1) vs Ablation A (L3+GAP) | +0.000 | [-0.159, +0.159] | 0.4 / 0.4 | 1.0000 | 0.5000–1.0000 | 1.0000 (1.0000) [0/5] |
+| Protocol G (n=1,103) | CNN-ViT Fusion vs Ablation A (L3+GAP) | -0.018 | [-0.112, +0.076] | 0.4 / 0.6 | 1.0000 | 1.0000–1.0000 | 1.0000 (1.0000) [0/5] |
+| Protocol G (n=1,103) | CNN-ViT Fusion vs Ablation B (L3+1x1) | -0.018 | [-0.112, +0.076] | 0.4 / 0.6 | 1.0000 | 1.0000–1.0000 | 1.0000 (1.0000) [0/5] |
+| Protocol G (n=1,103) | CNN-ViT Fusion vs Custom 3-Layer CNN | +1.034 | [+0.572, +1.495] | 12.0 / 0.6 | 0.0020 | 0.0000–0.0156 | 0.0117 (0.0002) [4/5] |
+| Protocol G (n=1,103) | CNN-ViT Fusion vs DeiT-Small | +0.036 | [-0.135, +0.207] | 1.0 / 0.6 | 1.0000 | 0.5000–1.0000 | 1.0000 (1.0000) [0/5] |
+| Protocol G (n=1,103) | CNN-ViT Fusion vs ResNet-50 (Matched) | -0.000 | [-0.113, +0.113] | 0.6 / 0.6 | 1.0000 | 1.0000–1.0000 | 1.0000 (1.0000) [0/5] |
+| HSS-IAD Sup. (n=437) | Ablation B (L3+1x1) vs Ablation A (L3+GAP) | -1.739 | [-3.734, +0.256] | 1.4 / 9.0 | 0.0044 | 0.0026–1.0000 | 0.0205 (0.0103) [3/5] |
+| HSS-IAD Sup. (n=437) | CNN-ViT Fusion vs Ablation A (L3+GAP) | +1.007 | [-0.422, +2.436] | 10.4 / 6.0 | 0.3750 | 0.0755–0.8036 | 0.7500 (0.4531) [0/5] |
+| HSS-IAD Sup. (n=437) | CNN-ViT Fusion vs Ablation B (L3+1x1) | +2.746 | [+1.683, +3.809] | 18.2 / 6.2 | 0.0755 | 0.0000–0.1360 | 0.4531 (0.0001) [2/5] |
+| HSS-IAD Sup. (n=437) | CNN-ViT Fusion vs Custom 3-Layer CNN | +2.746 | [+1.683, +3.809] | 18.2 / 6.2 | 0.0755 | 0.0000–0.1360 | 0.4531 (0.0001) [2/5] |
+| HSS-IAD Sup. (n=437) | CNN-ViT Fusion vs DeiT-Small | +0.137 | [-0.899, +1.173] | 6.0 / 5.4 | 0.5811 | 0.1797–1.0000 | 1.0000 (0.5391) [0/5] |
+| HSS-IAD Sup. (n=437) | CNN-ViT Fusion vs ResNet-50 (Matched) | -0.595 | [-1.669, +0.479] | 3.0 / 5.6 | 0.4531 | 0.0391–0.7905 | 0.7500 (0.2344) [0/5] |

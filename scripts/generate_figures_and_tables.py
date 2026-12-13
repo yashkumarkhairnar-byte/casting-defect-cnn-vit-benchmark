@@ -91,6 +91,14 @@ def fmt_ms(mean_v: float, sd_v: float, n_seeds: int, dec: int = 2) -> str:
     return f"{mean_v:.{dec}f} ± {sd_v:.{dec}f}"
 
 
+def wilson_upper_pct(k: float, n: int, z: float = 1.959963984540054) -> float:
+    p = k / n
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n) / denom
+    return 100.0 * min(1.0, center + half)
+
+
 def generate_all(rev_dir: Path = REV_DIR):
     global REV_DIR, RESULTS_DIR, PRED_DIR, FIG_DIR
     REV_DIR = rev_dir
@@ -242,7 +250,7 @@ def generate_all(rev_dir: Path = REV_DIR):
         ])
     tables_exact["table_3"] = t3_rows
 
-    # Table 4: Exploratory Paired Exact McNemar Tests across Pre-specified Comparison Family (Protocol O)
+    # Table 4: Exploratory Paired Exact McNemar Tests across Comparison Family (Protocol O)
     t4_hdr = ["Comparison (M1 vs M2)", "ΔAcc Mean (pp)", "95% t-CI ΔAcc", "Mean b / c (M1+ / M2+)", "Median Exact p", "Min–Max Exact p", "Median (Min) Holm p"]
     t4_rows = [t4_hdr]
     mc_o = mc_df[mc_df["protocol"] == "protocol_o"]
@@ -317,10 +325,15 @@ def generate_all(rev_dir: Path = REV_DIR):
     cnn_vit_o = po_df[po_df["model"] == "cnn_vit"].iloc[0]
     res_m_o = po_df[po_df["model"] == "resnet50_matched"].iloc[0]
     abl_a_o = po_df[po_df["model"] == "ablation_a"].iloc[0]
+    fn_w_Bounds = [
+        wilson_upper_pct(float(r["FN_mean"]), 453)
+        for r in (res_m_o, abl_a_o, cnn_vit_o)
+    ]
+    fn_ci_lo, fn_ci_hi = min(fn_w_Bounds), max(fn_w_Bounds)
     t8_rows = [
         ["Metric", "CNN-ViT Fusion (5-Seed)", "Matched ResNet-50 / Abl. A", "Illustrative Target", "Assessment"],
-        ["Producer's Risk (FP Rate)", f"{100.0 - cnn_vit_o['specificity_mean']:.2f}% ({cnn_vit_o['FP_mean']:.1f}/262)", f"0.08% / 0.00%", "< 2.0%", "Met in offline test"],
-        ["Consumer's Risk (FN Rate)", f"{100.0 - cnn_vit_o['recall_mean']:.2f}% ({cnn_vit_o['FN_mean']:.1f}/453)", f"0.31% / 0.35%", "< 1.0%", "Met (point est.; n=715 CI up to 1.24%–1.56%)"],
+        ["Producer's Risk (FP Rate)", f"{100.0 - cnn_vit_o['specificity_mean']:.2f}% ({cnn_vit_o['FP_mean']:.1f}/262)", f"{100.0 - res_m_o['specificity_mean']:.2f}% / {100.0 - abl_a_o['specificity_mean']:.2f}%", "< 2.0%", "Met in offline test"],
+        ["Consumer's Risk (FN Rate)", f"{100.0 - cnn_vit_o['recall_mean']:.2f}% ({cnn_vit_o['FN_mean']:.1f}/453)", f"{100.0 - res_m_o['recall_mean']:.2f}% / {100.0 - abl_a_o['recall_mean']:.2f}%", "< 1.0%", f"Not demonstrated (95% CI up to {fn_ci_lo:.2f}%–{fn_ci_hi:.2f}%)"],
         ["Precision / Recall", f"{cnn_vit_o['precision_mean']:.2f}% / {cnn_vit_o['recall_mean']:.2f}%", f"{res_m_o['precision_mean']:.2f}% / {res_m_o['recall_mean']:.2f}%", "> 98% / > 95%", "Met in offline test"],
         ["Measured E2E Latency (RTX 3050)", f"{param_info['cnn_vit']['lat_e2e_med']:.2f} ms (IQR {param_info['cnn_vit']['lat_e2e_iqr']:.2f})", f"{param_info['resnet50_matched']['lat_e2e_med']:.2f} / {param_info['ablation_a']['lat_e2e_med']:.2f} ms", "< 50 ms", "Met on host GPU; edge untested"],
         ["Checkpoint Footprint", f"{param_info['cnn_vit']['size_mib']:.2f} MiB", f"{param_info['resnet50_matched']['size_mib']:.2f} / {param_info['ablation_a']['size_mib']:.2f} MiB", "Target RAM", "Edge RAM untested"],
@@ -380,12 +393,14 @@ def generate_all(rev_dir: Path = REV_DIR):
         ])
     tables_exact["table_11"] = t11_rows
 
-    # Table 12 (New): Second Independent Dataset HSS-IAD (Casting_class1-3) Zero-Shot & Supervised Results
+    # Table 12 (New): Second Independent Dataset HSS-IAD (Casting_class1-3) Zero-Shot (10 Deep) & Supervised Results
     t12_hdr = ["Model", "Zero-Shot Acc (%) (n=160)", "Zero-Shot ROC-AUC", "Supervised Acc (%) (n=437)", "Supervised Recall (%)", "Supervised F1 (%)", "Supervised ROC-AUC"]
     t12_rows = [t12_hdr]
     hz_idx = hss_zs.set_index("model")
+    hs_seen = set()
     for _, sr in hss_sup.iterrows():
         m = sr["model"]
+        hs_seen.add(m)
         n = int(sr["n_seeds"])
         if m in hz_idx.index:
             zr = hz_idx.loc[m]
@@ -402,7 +417,41 @@ def generate_all(rev_dir: Path = REV_DIR):
             fmt_ms(sr["f1_mean"], sr["f1_sd"], n),
             fmt_ms(sr["roc_auc_mean"], sr["roc_auc_sd"], n, dec=4),
         ])
+    for _, zr in hss_zs.iterrows():
+        m = zr["model"]
+        if m in hs_seen:
+            continue
+        t12_rows.append([
+            DISPLAY_NAMES[m],
+            fmt_ms(zr["accuracy_mean"], zr["accuracy_sd"], int(zr["n_seeds"])),
+            fmt_ms(zr["roc_auc_mean"], zr["roc_auc_sd"], int(zr["n_seeds"]), dec=3),
+            "Not tuned",
+            "Not tuned",
+            "Not tuned",
+            "Not tuned",
+        ])
     tables_exact["table_12"] = t12_rows
+
+    # Table 13 (New): Exploratory Paired Exact McNemar Tests on Protocol G & Supervised HSS-IAD
+    t13_hdr = ["Protocol", "Comparison (M1 vs M2)", "ΔAcc Mean (pp)", "95% t-CI ΔAcc", "Mean b / c (M1+ / M2+)", "Median Exact p", "Min–Max Exact p", "Median (Min) Holm p [Sig/5]"]
+    t13_rows = [t13_hdr]
+    for proto_key, proto_lbl in [("protocol_g", "Protocol G (n=1,103)"), ("hss_iad_supervised", "HSS-IAD Sup. (n=437)")]:
+        sub_mc = mc_df[mc_df["protocol"] == proto_key]
+        for _, row in sub_mc.iterrows():
+            pair_lbl = f"{DISPLAY_NAMES[row['model1']]} vs {DISPLAY_NAMES[row['model2']]}"
+            sig_cnt = int(row["seeds_holm_sig_0_05"])
+            n_s = int(row["n_seeds"])
+            t13_rows.append([
+                proto_lbl,
+                pair_lbl,
+                f"{row['mean_acc_diff_pp']:+.3f}",
+                f"[{row['tci_acc_diff_low']:+.3f}, {row['tci_acc_diff_high']:+.3f}]",
+                f"{row['mean_b']:.1f} / {row['mean_c']:.1f}",
+                f"{row['median_p_exact']:.4f}",
+                f"{row['min_p_exact']:.4f}–{row['max_p_exact']:.4f}",
+                f"{row['median_p_holm']:.4f} ({row['min_p_holm']:.4f}) [{sig_cnt}/{n_s}]",
+            ])
+    tables_exact["table_13"] = t13_rows
 
     # Save tables JSON + Markdown
     out_tables = {
@@ -460,13 +509,13 @@ def generate_all(rev_dir: Path = REV_DIR):
             ax.tick_params(axis="both", labelsize=11.4)
             ax.grid(alpha=0.25)
     axes[0, 0].set_title("Training Accuracy (5-Seed Mean ± SD)", fontsize=12.2)
-    axes[0, 1].set_title("Clean Validation Accuracy (Mean ± SD)", fontsize=12.2)
+    axes[0, 1].set_title("Group-Split Validation Accuracy (Mean ± SD)", fontsize=12.2)
     axes[1, 0].set_title("Training Cross-Entropy Loss (Mean ± SD)", fontsize=12.2)
-    axes[1, 1].set_title("Clean Validation Loss (Mean ± SD)", fontsize=12.2)
+    axes[1, 1].set_title("Group-Split Validation Loss (Mean ± SD)", fontsize=12.2)
     axes[0, 1].set_ylim(82, 100.3)
     axes[0, 0].set_ylim(70, 100.5)
     axes[0, 1].legend(loc="lower right", fontsize=11.0, frameon=True)
-    fig.suptitle("Training and Validation Convergence Under Clean Protocol O", fontsize=13.4, fontweight="bold")
+    fig.suptitle("Training and Validation Convergence Under Cluster-Grouped Protocol O", fontsize=13.4, fontweight="bold")
     plt.tight_layout(rect=[0, 0, 1, 0.955])
     fig.savefig(FIG_DIR / "fig3_training_curves.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -698,7 +747,7 @@ def generate_all(rev_dir: Path = REV_DIR):
     axes[1].set_title("Protocol O Accuracy Stratified by Near-Duplicate Train Overlap", fontsize=12.0, fontweight="bold")
     axes[1].legend(fontsize=11.0, loc="lower left", frameon=True)
     axes[1].grid(axis="y", alpha=0.25)
-    fig.suptitle("Phase 1 Near-Duplicate Leakage Audit and Protocol F Decomposition", fontsize=13.0, fontweight="bold")
+    fig.suptitle("Near-Duplicate Similarity Audit and Protocol F Decomposition", fontsize=13.0, fontweight="bold")
     plt.tight_layout(rect=[0, 0, 1, 0.955])
     fig.savefig(FIG_DIR / "fig13_near_dup_leakage.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
