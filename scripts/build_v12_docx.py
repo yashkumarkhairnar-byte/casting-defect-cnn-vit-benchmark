@@ -2104,13 +2104,11 @@ def build_v12() -> None:
     t13_tbl_el = anchor_49
     t13_note_p = add_para_to_49(
         (
-            "Note to Table 13. On Protocol G, Ablation A and Ablation B differ on 2/1,103 images in Seed 42 and Seed 43, producing "
-            "mirrored discordances relative to CNN–ViT Fusion (Seed 42: b/c = 0/1 vs. 2/1; Seed 43: b/c = 2/1 vs. 0/1; Seeds 44–45: "
-            "0/0; Seed 46: 0/1; all exact p = 1.0000), yielding identical 5-seed summary rows. On supervised HSS-IAD, both Ablation B "
-            "and Custom 3-Layer CNN predict 0/437 defective images across all five seeds, producing identical McNemar comparisons "
-            "against CNN–ViT Fusion."
+            "Note to Table 13. On Protocol G, Ablation A and B differ on 2/1,103 images in Seeds 42–43 (mirrored b/c vs. CNN–ViT: "
+            "0/1 vs. 2/1 and 2/1 vs. 0/1; p = 1.0000), yielding identical 5-seed summaries. On HSS-IAD, Ablation B and Custom CNN "
+            "both predict 0/437 defectives in all five seeds."
         ),
-        sb=40, sa=20, bold_prefix="Note to Table 13.",
+        sb=30, sa=0, bold_prefix="Note to Table 13.",
     )
 
     # ---------------- SECTION 4.10 LIMITATIONS (old P211..P217) ----------------
