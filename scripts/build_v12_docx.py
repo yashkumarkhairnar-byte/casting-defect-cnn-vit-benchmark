@@ -2094,12 +2094,12 @@ def build_v12() -> None:
         width_in=6.4,
     )
     t13_cap_p = add_para_to_49(
-        "Table 13. Exploratory Per-Seed Exact Two-Sided McNemar Tests on Cluster-Grouped Protocol G (n = 1,103) and Supervised HSS-IAD (n = 437) Across Five Seeds",
+        "Table 13. Exploratory Five-Seed Exact McNemar Tests on Cluster-Grouped Protocol G (n = 1,103) and Supervised HSS-IAD (n = 437)",
         align="center", sb=40, sa=40, sz=24
     )
     anchor_49 = insert_new_table_after(
         anchor_49, d["tables"]["table_13"], doc.tables[0]._element, total_width_in=10.5, font_pt=12,
-        col_weights=[1.25, 2.25, 0.78, 1.38, 1.04, 0.85, 1.30, 1.65], lr_dxa=26, tb_dxa=8
+        col_weights=[1.25, 3.15, 0.72, 1.30, 0.85, 0.70, 1.15, 1.38], lr_dxa=24, tb_dxa=8
     )
     t13_tbl_el = anchor_49
     t13_note_p = add_para_to_49(
