@@ -1,0 +1,17 @@
+{
+  "total_images": 2183,
+  "exact_sha256_overlap_with_dabhi": 0,
+  "cross_dataset_resnet50_cos_max": 0.8516,
+  "cross_dataset_resnet50_cos_p95": 0.7799,
+  "cross_dataset_resnet50_cos_median": 0.7013,
+  "within_hss_nn_cos_max": 0.9994,
+  "within_hss_nn_cos_p95": 0.9889,
+  "supervised_split_counts": {
+    "train_acceptable": 1256,
+    "test_acceptable": 418,
+    "val_acceptable": 418,
+    "train_defective": 53,
+    "val_defective": 19,
+    "test_defective": 19
+  }
+}

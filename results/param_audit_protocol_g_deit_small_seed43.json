@@ -1,0 +1,615 @@
+{
+  "protocol": "protocol_g",
+  "model": "deit_small",
+  "seed": 43,
+  "scope": "ImageNet-1K deit_small_patch16_224; all layers fine-tuned",
+  "best_epoch": 3,
+  "audit_best_checkpoint": {
+    "total_params": 21666434,
+    "trainable_params": 21666434,
+    "updated_params": 21666434,
+    "trainable_tensors": 152,
+    "updated_tensors": 152,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "pos_embed": {
+        "numel": 75648,
+        "requires_grad": true,
+        "max_abs_diff": 0.007800847291946411,
+        "updated": true
+      },
+      "blocks.0.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.007534360513091087,
+        "updated": true
+      },
+      "blocks.0.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.006116151809692383,
+        "updated": true
+      },
+      "blocks.0.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008056371472775936,
+        "updated": true
+      },
+      "blocks.0.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0031522512435913086,
+        "updated": true
+      },
+      "blocks.1.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.007317651063203812,
+        "updated": true
+      },
+      "blocks.1.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.004381358623504639,
+        "updated": true
+      },
+      "blocks.1.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.0070617008022964,
+        "updated": true
+      },
+      "blocks.1.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0032241344451904297,
+        "updated": true
+      },
+      "blocks.2.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.007795471698045731,
+        "updated": true
+      },
+      "blocks.2.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.004730284214019775,
+        "updated": true
+      },
+      "blocks.2.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.007710374891757965,
+        "updated": true
+      },
+      "blocks.2.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.002535700798034668,
+        "updated": true
+      },
+      "blocks.3.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008263385854661465,
+        "updated": true
+      },
+      "blocks.3.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.00581592321395874,
+        "updated": true
+      },
+      "blocks.3.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.00744062103331089,
+        "updated": true
+      },
+      "blocks.3.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.002005644142627716,
+        "updated": true
+      },
+      "blocks.4.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008855128660798073,
+        "updated": true
+      },
+      "blocks.4.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.005389392375946045,
+        "updated": true
+      },
+      "blocks.4.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.007498181425035,
+        "updated": true
+      },
+      "blocks.4.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0014670491218566895,
+        "updated": true
+      },
+      "blocks.5.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.009072836488485336,
+        "updated": true
+      },
+      "blocks.5.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.00645071268081665,
+        "updated": true
+      },
+      "blocks.5.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008201289921998978,
+        "updated": true
+      },
+      "blocks.5.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.001902252435684204,
+        "updated": true
+      },
+      "blocks.6.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008330494165420532,
+        "updated": true
+      },
+      "blocks.6.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.0050778985023498535,
+        "updated": true
+      },
+      "blocks.6.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008242614567279816,
+        "updated": true
+      },
+      "blocks.6.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0019822493195533752,
+        "updated": true
+      },
+      "blocks.7.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008436933159828186,
+        "updated": true
+      },
+      "blocks.7.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.004503488540649414,
+        "updated": true
+      },
+      "blocks.7.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008429650217294693,
+        "updated": true
+      },
+      "blocks.7.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.001960158348083496,
+        "updated": true
+      },
+      "blocks.8.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.010662466287612915,
+        "updated": true
+      },
+      "blocks.8.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.005118429660797119,
+        "updated": true
+      },
+      "blocks.8.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.01123607624322176,
+        "updated": true
+      },
+      "blocks.8.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0027421042323112488,
+        "updated": true
+      },
+      "blocks.9.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008935660123825073,
+        "updated": true
+      },
+      "blocks.9.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.005019783973693848,
+        "updated": true
+      },
+      "blocks.9.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.008456417359411716,
+        "updated": true
+      },
+      "blocks.9.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0027378350496292114,
+        "updated": true
+      },
+      "blocks.10.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.013671054504811764,
+        "updated": true
+      },
+      "blocks.10.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.005177736282348633,
+        "updated": true
+      },
+      "blocks.10.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.011234896257519722,
+        "updated": true
+      },
+      "blocks.10.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.002415195107460022,
+        "updated": true
+      },
+      "blocks.11.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.016044115647673607,
+        "updated": true
+      },
+      "blocks.11.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.0057566165924072266,
+        "updated": true
+      },
+      "blocks.11.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.01843610778450966,
+        "updated": true
+      },
+      "blocks.11.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.002766631543636322,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 21666434,
+    "trainable_params": 21666434,
+    "updated_params": 21666434,
+    "trainable_tensors": 152,
+    "updated_tensors": 152,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "pos_embed": {
+        "numel": 75648,
+        "requires_grad": true,
+        "max_abs_diff": 0.011242657899856567,
+        "updated": true
+      },
+      "blocks.0.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.010000087320804596,
+        "updated": true
+      },
+      "blocks.0.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.007223725318908691,
+        "updated": true
+      },
+      "blocks.0.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.00951673649251461,
+        "updated": true
+      },
+      "blocks.0.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0037926435470581055,
+        "updated": true
+      },
+      "blocks.1.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.009811236523091793,
+        "updated": true
+      },
+      "blocks.1.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.006433427333831787,
+        "updated": true
+      },
+      "blocks.1.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.011060632765293121,
+        "updated": true
+      },
+      "blocks.1.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0029364749789237976,
+        "updated": true
+      },
+      "blocks.2.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.01076945848762989,
+        "updated": true
+      },
+      "blocks.2.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.005829453468322754,
+        "updated": true
+      },
+      "blocks.2.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.011154992505908012,
+        "updated": true
+      },
+      "blocks.2.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0029666870832443237,
+        "updated": true
+      },
+      "blocks.3.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.012194454669952393,
+        "updated": true
+      },
+      "blocks.3.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.009367585182189941,
+        "updated": true
+      },
+      "blocks.3.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.010100755840539932,
+        "updated": true
+      },
+      "blocks.3.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0021668747067451477,
+        "updated": true
+      },
+      "blocks.4.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.01270467508584261,
+        "updated": true
+      },
+      "blocks.4.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.006105661392211914,
+        "updated": true
+      },
+      "blocks.4.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.009986020624637604,
+        "updated": true
+      },
+      "blocks.4.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.002262355759739876,
+        "updated": true
+      },
+      "blocks.5.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.012840153649449348,
+        "updated": true
+      },
+      "blocks.5.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.006674766540527344,
+        "updated": true
+      },
+      "blocks.5.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.011920350603759289,
+        "updated": true
+      },
+      "blocks.5.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0038838088512420654,
+        "updated": true
+      },
+      "blocks.6.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.01095615141093731,
+        "updated": true
+      },
+      "blocks.6.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.005425214767456055,
+        "updated": true
+      },
+      "blocks.6.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.011134942062199116,
+        "updated": true
+      },
+      "blocks.6.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.002773493528366089,
+        "updated": true
+      },
+      "blocks.7.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.014250919222831726,
+        "updated": true
+      },
+      "blocks.7.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.010144710540771484,
+        "updated": true
+      },
+      "blocks.7.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.01455371081829071,
+        "updated": true
+      },
+      "blocks.7.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.0023449063301086426,
+        "updated": true
+      },
+      "blocks.8.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.014921008609235287,
+        "updated": true
+      },
+      "blocks.8.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.0075470805168151855,
+        "updated": true
+      },
+      "blocks.8.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.02186579257249832,
+        "updated": true
+      },
+      "blocks.8.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.003866910934448242,
+        "updated": true
+      },
+      "blocks.9.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.013349483720958233,
+        "updated": true
+      },
+      "blocks.9.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.007007241249084473,
+        "updated": true
+      },
+      "blocks.9.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.01547042652964592,
+        "updated": true
+      },
+      "blocks.9.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.003482639789581299,
+        "updated": true
+      },
+      "blocks.10.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.016294630244374275,
+        "updated": true
+      },
+      "blocks.10.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.0056476593017578125,
+        "updated": true
+      },
+      "blocks.10.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.015925303101539612,
+        "updated": true
+      },
+      "blocks.10.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.002718687057495117,
+        "updated": true
+      },
+      "blocks.11.mlp.fc1.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.019202938303351402,
+        "updated": true
+      },
+      "blocks.11.mlp.fc1.bias": {
+        "numel": 1536,
+        "requires_grad": true,
+        "max_abs_diff": 0.007864534854888916,
+        "updated": true
+      },
+      "blocks.11.mlp.fc2.weight": {
+        "numel": 589824,
+        "requires_grad": true,
+        "max_abs_diff": 0.030022118240594864,
+        "updated": true
+      },
+      "blocks.11.mlp.fc2.bias": {
+        "numel": 384,
+        "requires_grad": true,
+        "max_abs_diff": 0.004372209310531616,
+        "updated": true
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "total_casting_data": 7348,
+  "counts": {
+    "train_defective": 3758,
+    "train_acceptable": 2875,
+    "test_defective": 453,
+    "test_acceptable": 262
+  },
+  "image_modes_casting_data": {
+    "RGB": 7348
+  },
+  "image_sizes_casting_data": {
+    "300x300": 7348
+  },
+  "exact_sha256_duplicate_groups_within_casting_data": 64,
+  "exact_sha256_total_duplicate_files": 128,
+  "exact_sha256_test_in_train_hashes": 64,
+  "exact_sha256_test_files_matching_train": 64,
+  "filename_overlap_same_class_train_test": 144,
+  "total_512x512": 1300,
+  "counts_512": {
+    "defective": 781,
+    "acceptable": 519
+  },
+  "exact_sha256_512_vs_casting_data": 0
+}

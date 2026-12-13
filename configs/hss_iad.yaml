@@ -1,0 +1,25 @@
+protocol_zeroshot: hss_iad_zeroshot
+protocol_supervised: hss_iad_supervised
+manifest_zeroshot: splits/hss_iad_zeroshot.csv
+manifest_supervised: splits/hss_iad_casting_supervised.csv
+source: HSS-IAD Casting_class1-3 (Wang et al., IEEE ICME 2025, arXiv:2504.12689)
+supervised_counts: {train: 1309, val: 437, test: 437, test_defective: 19, test_acceptable: 418}
+models_supervised: [custom_cnn, resnet50_matched, ablation_a, ablation_b, cnn_vit, deit_small, svm_hog, rf_hog]
+optimizer: AdamW
+lr: 1.0e-4
+weight_decay: 1.0e-5
+betas: [0.9, 0.999]
+scheduler: CosineAnnealingLR
+T_max: 15
+max_epochs: 15
+early_stopping_patience: 5
+early_stopping_metric: clean_val_accuracy
+precision: fp32
+effective_batch_size: 32
+microbatch_overrides:
+  cnn_vit: {batch_size: 16, grad_accum: 2}
+  vgg16: {batch_size: 16, grad_accum: 2}
+seeds: [42, 43, 44, 45, 46]
+image_size: [224, 224]
+hog_image_size: [128, 128]
+train_augmentations: [rotate_deg_15, hflip_p0.5, jitter_0.2, gaussian_blur_k3, random_erase_p0.1]

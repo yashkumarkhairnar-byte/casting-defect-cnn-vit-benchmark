@@ -1,0 +1,75 @@
+{
+  "protocol": "protocol_o",
+  "model": "custom_cnn",
+  "seed": 44,
+  "scope": "All layers trained from scratch",
+  "best_epoch": 11,
+  "audit_best_checkpoint": {
+    "total_params": 51475010,
+    "trainable_params": 51475010,
+    "updated_params": 51475010,
+    "trainable_tensors": 10,
+    "updated_tensors": 10,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.1.weight": {
+        "numel": 51380224,
+        "requires_grad": true,
+        "max_abs_diff": 0.03348885104060173,
+        "updated": true
+      },
+      "classifier.1.bias": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.005318703129887581,
+        "updated": true
+      },
+      "classifier.4.weight": {
+        "numel": 1024,
+        "requires_grad": true,
+        "max_abs_diff": 0.023655470460653305,
+        "updated": true
+      },
+      "classifier.4.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.003248985391110182,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 51475010,
+    "trainable_params": 51475010,
+    "updated_params": 51475010,
+    "trainable_tensors": 10,
+    "updated_tensors": 10,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.1.weight": {
+        "numel": 51380224,
+        "requires_grad": true,
+        "max_abs_diff": 0.03334081918001175,
+        "updated": true
+      },
+      "classifier.1.bias": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.005299958400428295,
+        "updated": true
+      },
+      "classifier.4.weight": {
+        "numel": 1024,
+        "requires_grad": true,
+        "max_abs_diff": 0.024009335786104202,
+        "updated": true
+      },
+      "classifier.4.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0033252211287617683,
+        "updated": true
+      }
+    }
+  }
+}

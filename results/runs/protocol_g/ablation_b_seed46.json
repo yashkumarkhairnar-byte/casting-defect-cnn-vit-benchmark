@@ -1,0 +1,114 @@
+{
+  "done": true,
+  "protocol": "protocol_g",
+  "model": "ablation_b",
+  "seed": 46,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_g.csv"
+  },
+  "counts": {
+    "train": 5142,
+    "val": 1103,
+    "test": 1103
+  },
+  "total_params": 9199938,
+  "trainable_params": 9199938,
+  "updated_params_best": 9199938,
+  "ckpt_size_mib": 35.2989,
+  "best_epoch": 4,
+  "best_val_acc": 100.0,
+  "test_acc": 100.0,
+  "test_fp": 0,
+  "test_fn": 0,
+  "wall_sec": 898.99,
+  "peak_vram_mb": 2696.1,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "train_loss": [
+      0.202281,
+      0.029984,
+      0.031238,
+      0.023442,
+      0.02042,
+      0.018093,
+      0.012816,
+      0.012007,
+      0.011398
+    ],
+    "train_acc": [
+      90.3539,
+      99.2221,
+      98.872,
+      99.1832,
+      99.3582,
+      99.3777,
+      99.5916,
+      99.5527,
+      99.611
+    ],
+    "val_loss": [
+      0.004633,
+      0.003557,
+      0.013815,
+      0.001616,
+      0.010577,
+      0.003274,
+      0.00312,
+      0.001229,
+      0.003513
+    ],
+    "val_acc": [
+      99.9093,
+      99.9093,
+      99.6374,
+      100.0,
+      99.6374,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05,
+      3.454915028125264e-05
+    ],
+    "epoch_sec": [
+      117.35,
+      116.29,
+      114.53,
+      114.34,
+      96.85,
+      84.79,
+      84.51,
+      85.06,
+      85.03
+    ]
+  }
+}

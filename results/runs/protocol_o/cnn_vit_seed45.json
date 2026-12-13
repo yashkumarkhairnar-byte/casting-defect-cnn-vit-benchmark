@@ -1,0 +1,107 @@
+{
+  "done": true,
+  "protocol": "protocol_o",
+  "model": "cnn_vit",
+  "seed": 45,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 16,
+    "accum_steps": 2,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_o.csv"
+  },
+  "counts": {
+    "train": 5637,
+    "val": 996,
+    "test": 715
+  },
+  "total_params": 21909826,
+  "trainable_params": 21909826,
+  "updated_params_best": 21909826,
+  "ckpt_size_mib": 83.8002,
+  "best_epoch": 3,
+  "best_val_acc": 99.7992,
+  "test_acc": 99.5804,
+  "test_fp": 0,
+  "test_fn": 3,
+  "wall_sec": 1021.8,
+  "peak_vram_mb": 2112.8,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "train_loss": [
+      0.165297,
+      0.062126,
+      0.036657,
+      0.027582,
+      0.039412,
+      0.028622,
+      0.020366,
+      0.016521
+    ],
+    "train_acc": [
+      92.7089,
+      98.0486,
+      98.9711,
+      99.3436,
+      98.8469,
+      99.113,
+      99.3436,
+      99.4146
+    ],
+    "val_loss": [
+      0.016199,
+      0.011018,
+      0.012517,
+      0.011821,
+      0.010234,
+      0.011405,
+      0.012087,
+      0.013606
+    ],
+    "val_acc": [
+      99.6988,
+      99.6988,
+      99.7992,
+      99.6988,
+      99.6988,
+      99.7992,
+      99.6988,
+      99.3976
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05
+    ],
+    "epoch_sec": [
+      126.11,
+      126.58,
+      128.48,
+      128.72,
+      128.08,
+      126.76,
+      128.27,
+      128.52
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "done": true,
+  "protocol": "hss_iad_supervised",
+  "model": "rf_hog",
+  "seed": 44,
+  "train_pool": "train",
+  "n_train": 1309,
+  "n_test": 437,
+  "test_acc": 95.6522,
+  "train_sec": 1.56,
+  "ckpt_size_mib": 6.8633,
+  "latency_cpu": null
+}

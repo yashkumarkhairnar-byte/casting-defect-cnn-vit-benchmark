@@ -1,0 +1,75 @@
+{
+  "protocol": "hss_iad_supervised",
+  "model": "custom_cnn",
+  "seed": 44,
+  "scope": "All layers trained from scratch",
+  "best_epoch": 1,
+  "audit_best_checkpoint": {
+    "total_params": 51475010,
+    "trainable_params": 51475010,
+    "updated_params": 51475010,
+    "trainable_tensors": 10,
+    "updated_tensors": 10,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.1.weight": {
+        "numel": 51380224,
+        "requires_grad": true,
+        "max_abs_diff": 0.0035717501305043697,
+        "updated": true
+      },
+      "classifier.1.bias": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.0013312124647200108,
+        "updated": true
+      },
+      "classifier.4.weight": {
+        "numel": 1024,
+        "requires_grad": true,
+        "max_abs_diff": 0.0015289224684238434,
+        "updated": true
+      },
+      "classifier.4.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.00029932428151369095,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 51475010,
+    "trainable_params": 51475010,
+    "updated_params": 51475010,
+    "trainable_tensors": 10,
+    "updated_tensors": 10,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.1.weight": {
+        "numel": 51380224,
+        "requires_grad": true,
+        "max_abs_diff": 0.01757466420531273,
+        "updated": true
+      },
+      "classifier.1.bias": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.002759696217253804,
+        "updated": true
+      },
+      "classifier.4.weight": {
+        "numel": 1024,
+        "requires_grad": true,
+        "max_abs_diff": 0.003853246569633484,
+        "updated": true
+      },
+      "classifier.4.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.000118279829621315,
+        "updated": true
+      }
+    }
+  }
+}

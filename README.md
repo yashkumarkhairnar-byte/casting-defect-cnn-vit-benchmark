@@ -1,6 +1,7 @@
 # Reproducibility Package — Casting Defect Classification (CNN–ViT Fusion Revision v12)
 
-Archive URL / DOI: `[REPOSITORY URL / DOI — to be added by authors]`
+GitHub Repository: `https://github.com/yashkumarkhairnar-byte/casting-defect-cnn-vit-benchmark`  
+Zenodo Weights DOI: `[ZENODO DOI — to be added by authors]`
 
 ## 1. Environment Setup
 Tested on Windows 11 with Python 3.14 / PyTorch 2.11.0+cu128 (`NVIDIA GeForce RTX 3050 Laptop GPU`, 4 GB VRAM).

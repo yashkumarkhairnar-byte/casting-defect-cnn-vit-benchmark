@@ -1,0 +1,121 @@
+{
+  "done": true,
+  "protocol": "hss_iad_supervised",
+  "model": "resnet50_matched",
+  "seed": 44,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\external_data\\HSS-IAD_Casting",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\hss_iad_casting_supervised.csv"
+  },
+  "counts": {
+    "train": 1309,
+    "val": 437,
+    "test": 437
+  },
+  "total_params": 23512130,
+  "trainable_params": 23512130,
+  "updated_params_best": 23512130,
+  "ckpt_size_mib": 90.0,
+  "best_epoch": 5,
+  "best_val_acc": 99.0847,
+  "test_acc": 99.3135,
+  "test_fp": 3,
+  "test_fn": 0,
+  "wall_sec": 648.82,
+  "peak_vram_mb": 2957.7,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "train_loss": [
+      0.166029,
+      0.077771,
+      0.058008,
+      0.024098,
+      0.042413,
+      0.027229,
+      0.036265,
+      0.016862,
+      0.014627,
+      0.010677
+    ],
+    "train_acc": [
+      95.6455,
+      97.0206,
+      98.3957,
+      99.2361,
+      98.3957,
+      98.9305,
+      99.0833,
+      99.4652,
+      99.4652,
+      99.7708
+    ],
+    "val_loss": [
+      0.10318,
+      0.09818,
+      0.067036,
+      0.06691,
+      0.031894,
+      0.213683,
+      0.080163,
+      0.057696,
+      0.060262,
+      0.039682
+    ],
+    "val_acc": [
+      95.881,
+      96.5675,
+      97.9405,
+      97.4828,
+      99.0847,
+      92.6773,
+      97.7117,
+      98.1693,
+      98.3982,
+      98.627
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05,
+      3.454915028125264e-05,
+      2.5000000000000018e-05
+    ],
+    "epoch_sec": [
+      41.29,
+      40.68,
+      41.01,
+      46.03,
+      73.92,
+      87.3,
+      79.89,
+      80.97,
+      77.22,
+      79.6
+    ]
+  }
+}

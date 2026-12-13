@@ -1,0 +1,133 @@
+{
+  "n_test_unique": 715,
+  "models": {
+    "custom_cnn": {
+      "TP": 453,
+      "TN": 262,
+      "FP": 0,
+      "FN": 0,
+      "Accuracy": 100.0,
+      "Precision": 100.0,
+      "Recall": 100.0,
+      "Specificity": 100.0,
+      "F1": 100.0,
+      "ROC_AUC": 1.0,
+      "reported_halved": {
+        "TP_halved": 453,
+        "TN_halved": 262,
+        "FP_halved": 0,
+        "FN_halved": 0,
+        "Accuracy_reported": 100.0
+      },
+      "exact_match_with_reported_halved": true
+    },
+    "cnn_vit": {
+      "TP": 452,
+      "TN": 262,
+      "FP": 0,
+      "FN": 1,
+      "Accuracy": 99.8601,
+      "Precision": 100.0,
+      "Recall": 99.7792,
+      "Specificity": 100.0,
+      "F1": 99.8895,
+      "ROC_AUC": 1.0,
+      "reported_halved": {
+        "TP_halved": 452,
+        "TN_halved": 262,
+        "FP_halved": 0,
+        "FN_halved": 1,
+        "Accuracy_reported": 99.86013986013987
+      },
+      "exact_match_with_reported_halved": true
+    },
+    "resnet18": {
+      "TP": 451,
+      "TN": 261,
+      "FP": 1,
+      "FN": 2,
+      "Accuracy": 99.5804,
+      "Precision": 99.7788,
+      "Recall": 99.5585,
+      "Specificity": 99.6183,
+      "F1": 99.6685,
+      "ROC_AUC": 0.999941,
+      "reported_halved": {
+        "TP_halved": 451,
+        "TN_halved": 261,
+        "FP_halved": 1,
+        "FN_halved": 2,
+        "Accuracy_reported": 99.58041958041957
+      },
+      "exact_match_with_reported_halved": true
+    },
+    "vgg16": {
+      "TP": 450,
+      "TN": 261,
+      "FP": 1,
+      "FN": 3,
+      "Accuracy": 99.4406,
+      "Precision": 99.7783,
+      "Recall": 99.3377,
+      "Specificity": 99.6183,
+      "F1": 99.5575,
+      "ROC_AUC": 0.999646,
+      "reported_halved": {
+        "TP_halved": 450,
+        "TN_halved": 261,
+        "FP_halved": 1,
+        "FN_halved": 3,
+        "Accuracy_reported": 99.44055944055944
+      },
+      "exact_match_with_reported_halved": true
+    },
+    "resnet50": {
+      "TP": 451,
+      "TN": 260,
+      "FP": 2,
+      "FN": 2,
+      "Accuracy": 99.4406,
+      "Precision": 99.5585,
+      "Recall": 99.5585,
+      "Specificity": 99.2366,
+      "F1": 99.5585,
+      "ROC_AUC": 0.999882,
+      "reported_halved": {
+        "TP_halved": 451,
+        "TN_halved": 260,
+        "FP_halved": 2,
+        "FN_halved": 2,
+        "Accuracy_reported": 99.44055944055944
+      },
+      "exact_match_with_reported_halved": true
+    },
+    "efficientnet_b0": {
+      "TP": 449,
+      "TN": 259,
+      "FP": 3,
+      "FN": 4,
+      "Accuracy": 99.021,
+      "Precision": 99.3363,
+      "Recall": 99.117,
+      "Specificity": 98.855,
+      "F1": 99.2265,
+      "ROC_AUC": 0.997371,
+      "reported_halved": {
+        "TP_halved": 449,
+        "TN_halved": 259,
+        "FP_halved": 3,
+        "FN_halved": 4,
+        "Accuracy_reported": 99.02097902097901
+      },
+      "exact_match_with_reported_halved": true
+    }
+  },
+  "mcnemar_cnn_vit_vs_resnet50": {
+    "both_correct": 711,
+    "cnn_vit_correct_resnet50_wrong_b": 3,
+    "cnn_vit_wrong_resnet50_correct_c": 0,
+    "both_wrong": 1,
+    "chi2_continuity_corrected": 1.333333,
+    "p_value_exact_two_sided": 0.25
+  }
+}

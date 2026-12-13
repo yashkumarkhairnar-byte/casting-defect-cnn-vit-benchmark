@@ -1,0 +1,99 @@
+{
+  "protocol": "protocol_o",
+  "model": "ablation_b",
+  "seed": 43,
+  "scope": "ImageNet-1K ResNet-50 conv1..layer3 + 1x1 conv(1024->512) + GAP + MLP(512->256->2)",
+  "best_epoch": 2,
+  "audit_best_checkpoint": {
+    "total_params": 9199938,
+    "trainable_params": 9199938,
+    "updated_params": 9199938,
+    "trainable_tensors": 135,
+    "updated_tensors": 135,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "channel_reduce.weight": {
+        "numel": 524288,
+        "requires_grad": true,
+        "max_abs_diff": 0.010505229234695435,
+        "updated": true
+      },
+      "channel_reduce.bias": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.007928270846605301,
+        "updated": true
+      },
+      "classifier.0.weight": {
+        "numel": 131072,
+        "requires_grad": true,
+        "max_abs_diff": 0.01572379469871521,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.007808702997863293,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.0108405239880085,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0024543143808841705,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 9199938,
+    "trainable_params": 9199938,
+    "updated_params": 9199938,
+    "trainable_tensors": 135,
+    "updated_tensors": 135,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "channel_reduce.weight": {
+        "numel": 524288,
+        "requires_grad": true,
+        "max_abs_diff": 0.014648951590061188,
+        "updated": true
+      },
+      "channel_reduce.bias": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.008691918104887009,
+        "updated": true
+      },
+      "classifier.0.weight": {
+        "numel": 131072,
+        "requires_grad": true,
+        "max_abs_diff": 0.025169532746076584,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.00839438010007143,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.012975018471479416,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.002792720217257738,
+        "updated": true
+      }
+    }
+  }
+}

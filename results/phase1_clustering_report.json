@@ -1,0 +1,84 @@
+{
+  "thresholds": {
+    "rule": "cos_only",
+    "cos8": 0.996,
+    "ph8": 2,
+    "require_same_label_for_edges": false
+  },
+  "graph_edges": 737,
+  "num_clusters": 6666,
+  "cluster_size_summary": {
+    "singleton": 6159,
+    "size_2_to_5": 497,
+    "size_gt_5": 10,
+    "max_size": 9,
+    "mean_size": 1.102
+  },
+  "mixed_label_clusters_count": 0,
+  "mixed_label_clusters_images": 0,
+  "mixed_label_clusters_top5": [],
+  "cross_train_test_clusters": 108,
+  "test_with_train_neighbor": 111,
+  "test_with_train_neighbor_pct": 15.52,
+  "test_without_train_neighbor": 604,
+  "test_without_train_neighbor_by_class": {
+    "defective": 413,
+    "acceptable": 191
+  },
+  "protocol_o_counts": {
+    "test": {
+      "total": 715,
+      "defective": 453,
+      "acceptable": 262
+    },
+    "train": {
+      "total": 5637,
+      "defective": 3194,
+      "acceptable": 2443
+    },
+    "val": {
+      "total": 996,
+      "defective": 564,
+      "acceptable": 432
+    }
+  },
+  "protocol_f_counts": {
+    "excluded_near_dup": {
+      "total": 111,
+      "defective": 40,
+      "acceptable": 71
+    },
+    "test": {
+      "total": 604,
+      "defective": 413,
+      "acceptable": 191
+    },
+    "train": {
+      "total": 5637,
+      "defective": 3194,
+      "acceptable": 2443
+    },
+    "val": {
+      "total": 996,
+      "defective": 564,
+      "acceptable": 432
+    }
+  },
+  "protocol_g_counts": {
+    "test": {
+      "total": 1103,
+      "defective": 632,
+      "acceptable": 471
+    },
+    "train": {
+      "total": 5142,
+      "defective": 2947,
+      "acceptable": 2195
+    },
+    "val": {
+      "total": 1103,
+      "defective": 632,
+      "acceptable": 471
+    }
+  }
+}

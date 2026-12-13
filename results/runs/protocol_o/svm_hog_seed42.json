@@ -1,0 +1,36 @@
+{
+  "done": true,
+  "protocol": "protocol_o",
+  "model": "svm_hog",
+  "seed": 42,
+  "train_pool": "train",
+  "n_train": 5637,
+  "n_test": 715,
+  "test_acc": 99.1608,
+  "train_sec": 600.93,
+  "ckpt_size_mib": 200.4127,
+  "latency_cpu": {
+    "n_images": 715,
+    "repeats": 3,
+    "median_ms": 30.1803,
+    "iqr_ms": 9.5855,
+    "mean_ms": 31.9315,
+    "per_repeat_median_ms": [
+      30.3235,
+      29.4986,
+      30.5306
+    ],
+    "per_repeat_iqr_ms": [
+      8.7934,
+      9.1699,
+      10.8622
+    ],
+    "per_repeat_mean_ms": [
+      31.9454,
+      31.585,
+      32.2643
+    ],
+    "includes_hog_extraction": true,
+    "device": "cpu"
+  }
+}

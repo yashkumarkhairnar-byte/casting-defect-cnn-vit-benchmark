@@ -1,0 +1,75 @@
+{
+  "protocol": "protocol_g",
+  "model": "ablation_a",
+  "seed": 44,
+  "scope": "ImageNet-1K ResNet-50 conv1..layer3 fine-tuned + GAP + MLP(1024->256->2)",
+  "best_epoch": 7,
+  "audit_best_checkpoint": {
+    "total_params": 8806210,
+    "trainable_params": 8806210,
+    "updated_params": 8806210,
+    "trainable_tensors": 133,
+    "updated_tensors": 133,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 262144,
+        "requires_grad": true,
+        "max_abs_diff": 0.02635878697037697,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.010766157880425453,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.026187054812908173,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0002289004623889923,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 8806210,
+    "trainable_params": 8806210,
+    "updated_params": 8806210,
+    "trainable_tensors": 133,
+    "updated_tensors": 133,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 262144,
+        "requires_grad": true,
+        "max_abs_diff": 0.028233801946043968,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.010530378669500351,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.02830083668231964,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 3.403425216674805e-05,
+        "updated": true
+      }
+    }
+  }
+}

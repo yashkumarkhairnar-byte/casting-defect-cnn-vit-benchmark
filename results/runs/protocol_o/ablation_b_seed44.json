@@ -1,0 +1,107 @@
+{
+  "done": true,
+  "protocol": "protocol_o",
+  "model": "ablation_b",
+  "seed": 44,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_o.csv"
+  },
+  "counts": {
+    "train": 5637,
+    "val": 996,
+    "test": 715
+  },
+  "total_params": 9199938,
+  "trainable_params": 9199938,
+  "updated_params_best": 9199938,
+  "ckpt_size_mib": 35.2989,
+  "best_epoch": 3,
+  "best_val_acc": 99.7992,
+  "test_acc": 99.4406,
+  "test_fp": 0,
+  "test_fn": 4,
+  "wall_sec": 710.16,
+  "peak_vram_mb": 2693.5,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "train_loss": [
+      0.181333,
+      0.032946,
+      0.027079,
+      0.020623,
+      0.016365,
+      0.01604,
+      0.012519,
+      0.011244
+    ],
+    "train_acc": [
+      91.5558,
+      99.0066,
+      99.184,
+      99.3614,
+      99.3614,
+      99.5033,
+      99.6452,
+      99.6452
+    ],
+    "val_loss": [
+      0.020054,
+      0.018769,
+      0.012266,
+      0.009402,
+      0.026937,
+      0.013333,
+      0.008763,
+      0.013833
+    ],
+    "val_acc": [
+      99.6988,
+      99.2972,
+      99.7992,
+      99.7992,
+      99.0964,
+      99.5984,
+      99.6988,
+      99.498
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05
+    ],
+    "epoch_sec": [
+      88.5,
+      88.47,
+      88.83,
+      89.58,
+      88.42,
+      88.75,
+      88.77,
+      88.71
+    ]
+  }
+}

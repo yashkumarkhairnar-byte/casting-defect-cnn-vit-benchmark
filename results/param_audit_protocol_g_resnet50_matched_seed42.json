@@ -1,0 +1,51 @@
+{
+  "protocol": "protocol_g",
+  "model": "resnet50_matched",
+  "seed": 42,
+  "scope": "ImageNet-1K; all layers (conv1..layer4 + fc) fine-tuned",
+  "best_epoch": 6,
+  "audit_best_checkpoint": {
+    "total_params": 23512130,
+    "trainable_params": 23512130,
+    "updated_params": 23512130,
+    "trainable_tensors": 161,
+    "updated_tensors": 161,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "fc.weight": {
+        "numel": 4096,
+        "requires_grad": true,
+        "max_abs_diff": 0.005753412377089262,
+        "updated": true
+      },
+      "fc.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0009721973910927773,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 23512130,
+    "trainable_params": 23512130,
+    "updated_params": 23512130,
+    "trainable_tensors": 161,
+    "updated_tensors": 161,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "fc.weight": {
+        "numel": 4096,
+        "requires_grad": true,
+        "max_abs_diff": 0.0064577944576740265,
+        "updated": true
+      },
+      "fc.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0009400499984622002,
+        "updated": true
+      }
+    }
+  }
+}

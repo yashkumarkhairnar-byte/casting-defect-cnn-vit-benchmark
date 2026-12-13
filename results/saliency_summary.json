@@ -1,0 +1,40 @@
+{
+  "protocol": "protocol_o",
+  "model": "cnn_vit",
+  "seed": 42,
+  "n_test_total": 715,
+  "n_pred_defective": 451,
+  "n_pred_acceptable": 264,
+  "n_fp": 0,
+  "n_fn": 2,
+  "fig11_selected_ids": [
+    "test/def_front/cast_def_0_1359.jpeg",
+    "test/def_front/cast_def_0_1381.jpeg",
+    "test/def_front/cast_def_0_3503.jpeg",
+    "test/def_front/cast_def_0_197.jpeg",
+    "test/ok_front/cast_ok_0_7588.jpeg",
+    "test/ok_front/cast_ok_0_6714.jpeg",
+    "test/ok_front/cast_ok_0_6718.jpeg",
+    "test/ok_front/cast_ok_0_1092.jpeg",
+    "test/def_front/cast_def_0_150.jpeg",
+    "test/def_front/cast_def_0_1591.jpeg"
+  ],
+  "fig12_sample_ids": [
+    "test/def_front/cast_def_0_1412.jpeg",
+    "test/def_front/new__0_1780.jpeg",
+    "test/def_front/cast_def_0_1903.jpeg",
+    "test/def_front/cast_def_0_531.jpeg",
+    "test/ok_front/cast_ok_0_927.jpeg",
+    "test/ok_front/cast_ok_0_8008.jpeg",
+    "test/ok_front/cast_ok_0_1323.jpeg",
+    "test/ok_front/cast_ok_0_6682.jpeg"
+  ],
+  "adebayo_sanity_check_n50": {
+    "head_randomized_spearman_mean": 0.6792,
+    "head_randomized_spearman_sd": 0.1518,
+    "head_randomized_ssim_mean": 0.6828,
+    "full_randomized_spearman_mean": 0.044,
+    "full_randomized_spearman_sd": 0.076,
+    "full_randomized_ssim_mean": 0.1102
+  }
+}

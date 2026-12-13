@@ -1,0 +1,4 @@
+protocol: protocol_f
+manifest: splits/protocol_f.csv
+description: Filtered official test excluding 111 near-duplicate items (cos8 >= 0.996 + exact SHA-256)
+counts: {excluded_near_dup: 111, test_clean: 604}

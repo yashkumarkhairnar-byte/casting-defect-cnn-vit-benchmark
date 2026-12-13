@@ -1,0 +1,114 @@
+{
+  "done": true,
+  "protocol": "protocol_o",
+  "model": "resnet50_last",
+  "seed": 44,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_o.csv"
+  },
+  "counts": {
+    "train": 5637,
+    "val": 996,
+    "test": 715
+  },
+  "total_params": 23512130,
+  "trainable_params": 14968834,
+  "updated_params_best": 14968834,
+  "ckpt_size_mib": 89.999,
+  "best_epoch": 4,
+  "best_val_acc": 99.7992,
+  "test_acc": 99.5804,
+  "test_fp": 0,
+  "test_fn": 3,
+  "wall_sec": 511.69,
+  "peak_vram_mb": 898.2,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "train_loss": [
+      0.117844,
+      0.045844,
+      0.04597,
+      0.027351,
+      0.02493,
+      0.021444,
+      0.015432,
+      0.01517,
+      0.018127
+    ],
+    "train_acc": [
+      95.3699,
+      98.4211,
+      98.2792,
+      99.113,
+      99.184,
+      99.3791,
+      99.4678,
+      99.521,
+      99.3614
+    ],
+    "val_loss": [
+      0.022776,
+      0.014836,
+      0.048832,
+      0.01479,
+      0.01787,
+      0.014827,
+      0.011334,
+      0.019809,
+      0.012226
+    ],
+    "val_acc": [
+      99.3976,
+      99.6988,
+      97.992,
+      99.7992,
+      99.3976,
+      99.3976,
+      99.6988,
+      98.996,
+      99.7992
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05,
+      3.454915028125264e-05
+    ],
+    "epoch_sec": [
+      56.69,
+      56.69,
+      56.64,
+      56.62,
+      57.93,
+      56.77,
+      56.58,
+      56.66,
+      56.72
+    ]
+  }
+}

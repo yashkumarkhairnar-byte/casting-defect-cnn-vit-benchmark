@@ -1,0 +1,408 @@
+{
+  "resnet50_matched": {
+    "clean": {
+      "mean": 99.776,
+      "sd": 0.159
+    },
+    "gauss_noise_0.02": {
+      "mean": 96.14,
+      "sd": 1.841
+    },
+    "gauss_noise_0.05": {
+      "mean": 77.622,
+      "sd": 13.736
+    },
+    "gauss_noise_0.10": {
+      "mean": 54.378,
+      "sd": 9.456
+    },
+    "gauss_blur_k3": {
+      "mean": 99.72,
+      "sd": 0.14
+    },
+    "gauss_blur_k5": {
+      "mean": 99.552,
+      "sd": 0.319
+    },
+    "brightness_0.7": {
+      "mean": 99.496,
+      "sd": 0.322
+    },
+    "brightness_1.3": {
+      "mean": 98.573,
+      "sd": 1.015
+    },
+    "contrast_0.7": {
+      "mean": 99.385,
+      "sd": 0.5
+    },
+    "contrast_1.3": {
+      "mean": 98.294,
+      "sd": 2.846
+    },
+    "rotate_+15": {
+      "mean": 99.748,
+      "sd": 0.334
+    },
+    "rotate_-15": {
+      "mean": 99.608,
+      "sd": 0.729
+    },
+    "jpeg_q50": {
+      "mean": 99.804,
+      "sd": 0.159
+    },
+    "jpeg_q20": {
+      "mean": 97.538,
+      "sd": 2.601
+    }
+  },
+  "ablation_a": {
+    "clean": {
+      "mean": 99.776,
+      "sd": 0.234
+    },
+    "gauss_noise_0.02": {
+      "mean": 96.923,
+      "sd": 2.218
+    },
+    "gauss_noise_0.05": {
+      "mean": 74.601,
+      "sd": 15.388
+    },
+    "gauss_noise_0.10": {
+      "mean": 59.049,
+      "sd": 25.817
+    },
+    "gauss_blur_k3": {
+      "mean": 99.776,
+      "sd": 0.234
+    },
+    "gauss_blur_k5": {
+      "mean": 99.748,
+      "sd": 0.117
+    },
+    "brightness_0.7": {
+      "mean": 99.776,
+      "sd": 0.212
+    },
+    "brightness_1.3": {
+      "mean": 97.762,
+      "sd": 2.1
+    },
+    "contrast_0.7": {
+      "mean": 99.552,
+      "sd": 0.554
+    },
+    "contrast_1.3": {
+      "mean": 99.329,
+      "sd": 0.334
+    },
+    "rotate_+15": {
+      "mean": 99.692,
+      "sd": 0.25
+    },
+    "rotate_-15": {
+      "mean": 99.72,
+      "sd": 0.221
+    },
+    "jpeg_q50": {
+      "mean": 99.832,
+      "sd": 0.153
+    },
+    "jpeg_q20": {
+      "mean": 98.35,
+      "sd": 1.184
+    }
+  },
+  "cnn_vit": {
+    "clean": {
+      "mean": 99.608,
+      "sd": 0.182
+    },
+    "gauss_noise_0.02": {
+      "mean": 90.545,
+      "sd": 5.797
+    },
+    "gauss_noise_0.05": {
+      "mean": 60.476,
+      "sd": 13.841
+    },
+    "gauss_noise_0.10": {
+      "mean": 40.14,
+      "sd": 2.287
+    },
+    "gauss_blur_k3": {
+      "mean": 99.552,
+      "sd": 0.182
+    },
+    "gauss_blur_k5": {
+      "mean": 97.511,
+      "sd": 4.239
+    },
+    "brightness_0.7": {
+      "mean": 97.958,
+      "sd": 2.699
+    },
+    "brightness_1.3": {
+      "mean": 95.441,
+      "sd": 1.875
+    },
+    "contrast_0.7": {
+      "mean": 99.552,
+      "sd": 0.303
+    },
+    "contrast_1.3": {
+      "mean": 99.021,
+      "sd": 1.183
+    },
+    "rotate_+15": {
+      "mean": 99.496,
+      "sd": 0.125
+    },
+    "rotate_-15": {
+      "mean": 99.497,
+      "sd": 0.159
+    },
+    "jpeg_q50": {
+      "mean": 99.58,
+      "sd": 0.171
+    },
+    "jpeg_q20": {
+      "mean": 94.797,
+      "sd": 6.347
+    }
+  },
+  "deit_small": {
+    "clean": {
+      "mean": 99.664,
+      "sd": 0.077
+    },
+    "gauss_noise_0.02": {
+      "mean": 99.636,
+      "sd": 0.125
+    },
+    "gauss_noise_0.05": {
+      "mean": 99.524,
+      "sd": 0.378
+    },
+    "gauss_noise_0.10": {
+      "mean": 98.797,
+      "sd": 0.843
+    },
+    "gauss_blur_k3": {
+      "mean": 99.664,
+      "sd": 0.077
+    },
+    "gauss_blur_k5": {
+      "mean": 99.608,
+      "sd": 0.182
+    },
+    "brightness_0.7": {
+      "mean": 99.636,
+      "sd": 0.125
+    },
+    "brightness_1.3": {
+      "mean": 98.741,
+      "sd": 0.523
+    },
+    "contrast_0.7": {
+      "mean": 99.58,
+      "sd": 0.221
+    },
+    "contrast_1.3": {
+      "mean": 99.664,
+      "sd": 0.159
+    },
+    "rotate_+15": {
+      "mean": 99.552,
+      "sd": 0.182
+    },
+    "rotate_-15": {
+      "mean": 99.664,
+      "sd": 0.234
+    },
+    "jpeg_q50": {
+      "mean": 99.664,
+      "sd": 0.077
+    },
+    "jpeg_q20": {
+      "mean": 99.552,
+      "sd": 0.23
+    }
+  },
+  "custom_cnn": {
+    "clean": {
+      "mean": 99.357,
+      "sd": 0.322
+    },
+    "gauss_noise_0.02": {
+      "mean": 98.713,
+      "sd": 1.571
+    },
+    "gauss_noise_0.05": {
+      "mean": 92.392,
+      "sd": 10.136
+    },
+    "gauss_noise_0.10": {
+      "mean": 81.79,
+      "sd": 11.114
+    },
+    "gauss_blur_k3": {
+      "mean": 99.664,
+      "sd": 0.077
+    },
+    "gauss_blur_k5": {
+      "mean": 97.399,
+      "sd": 1.603
+    },
+    "brightness_0.7": {
+      "mean": 78.545,
+      "sd": 1.311
+    },
+    "brightness_1.3": {
+      "mean": 95.357,
+      "sd": 1.209
+    },
+    "contrast_0.7": {
+      "mean": 98.797,
+      "sd": 0.403
+    },
+    "contrast_1.3": {
+      "mean": 99.441,
+      "sd": 0.396
+    },
+    "rotate_+15": {
+      "mean": 99.692,
+      "sd": 0.063
+    },
+    "rotate_-15": {
+      "mean": 99.496,
+      "sd": 0.212
+    },
+    "jpeg_q50": {
+      "mean": 99.245,
+      "sd": 0.403
+    },
+    "jpeg_q20": {
+      "mean": 99.161,
+      "sd": 0.474
+    }
+  },
+  "resnet18": {
+    "clean": {
+      "mean": 99.58,
+      "sd": 0.198
+    },
+    "gauss_noise_0.02": {
+      "mean": 73.818,
+      "sd": 7.935
+    },
+    "gauss_noise_0.05": {
+      "mean": 63.217,
+      "sd": 14.39
+    },
+    "gauss_noise_0.10": {
+      "mean": 40.895,
+      "sd": 6.974
+    },
+    "gauss_blur_k3": {
+      "mean": 99.748,
+      "sd": 0.153
+    },
+    "gauss_blur_k5": {
+      "mean": 99.189,
+      "sd": 0.468
+    },
+    "brightness_0.7": {
+      "mean": 99.357,
+      "sd": 0.234
+    },
+    "brightness_1.3": {
+      "mean": 96.979,
+      "sd": 1.122
+    },
+    "contrast_0.7": {
+      "mean": 99.496,
+      "sd": 0.306
+    },
+    "contrast_1.3": {
+      "mean": 99.58,
+      "sd": 0.099
+    },
+    "rotate_+15": {
+      "mean": 99.608,
+      "sd": 0.182
+    },
+    "rotate_-15": {
+      "mean": 99.385,
+      "sd": 0.51
+    },
+    "jpeg_q50": {
+      "mean": 90.126,
+      "sd": 4.983
+    },
+    "jpeg_q20": {
+      "mean": 68.252,
+      "sd": 4.78
+    }
+  },
+  "efficientnet_b0": {
+    "clean": {
+      "mean": 97.343,
+      "sd": 0.262
+    },
+    "gauss_noise_0.02": {
+      "mean": 40.42,
+      "sd": 6.742
+    },
+    "gauss_noise_0.05": {
+      "mean": 53.93,
+      "sd": 2.679
+    },
+    "gauss_noise_0.10": {
+      "mean": 58.49,
+      "sd": 1.361
+    },
+    "gauss_blur_k3": {
+      "mean": 97.566,
+      "sd": 0.273
+    },
+    "gauss_blur_k5": {
+      "mean": 87.58,
+      "sd": 1.491
+    },
+    "brightness_0.7": {
+      "mean": 95.357,
+      "sd": 0.362
+    },
+    "brightness_1.3": {
+      "mean": 91.776,
+      "sd": 1.849
+    },
+    "contrast_0.7": {
+      "mean": 97.315,
+      "sd": 0.23
+    },
+    "contrast_1.3": {
+      "mean": 94.825,
+      "sd": 0.922
+    },
+    "rotate_+15": {
+      "mean": 90.825,
+      "sd": 2.04
+    },
+    "rotate_-15": {
+      "mean": 87.916,
+      "sd": 2.127
+    },
+    "jpeg_q50": {
+      "mean": 95.748,
+      "sd": 0.77
+    },
+    "jpeg_q20": {
+      "mean": 85.231,
+      "sd": 1.383
+    }
+  }
+}

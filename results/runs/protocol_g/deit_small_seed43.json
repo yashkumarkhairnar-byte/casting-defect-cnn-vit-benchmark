@@ -1,0 +1,107 @@
+{
+  "done": true,
+  "protocol": "protocol_g",
+  "model": "deit_small",
+  "seed": 43,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_g.csv"
+  },
+  "counts": {
+    "train": 5142,
+    "val": 1103,
+    "test": 1103
+  },
+  "total_params": 21666434,
+  "trainable_params": 21666434,
+  "updated_params_best": 21666434,
+  "ckpt_size_mib": 82.7087,
+  "best_epoch": 3,
+  "best_val_acc": 99.9093,
+  "test_acc": 100.0,
+  "test_fp": 0,
+  "test_fn": 0,
+  "wall_sec": 738.77,
+  "peak_vram_mb": 2129.5,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "train_loss": [
+      0.125468,
+      0.064485,
+      0.024634,
+      0.03236,
+      0.019057,
+      0.020734,
+      0.019891,
+      0.01367
+    ],
+    "train_acc": [
+      95.352,
+      97.958,
+      99.2999,
+      98.872,
+      99.4166,
+      99.2804,
+      99.261,
+      99.4944
+    ],
+    "val_loss": [
+      0.090563,
+      0.00651,
+      0.007907,
+      0.004388,
+      0.009875,
+      0.013356,
+      0.00271,
+      0.002591
+    ],
+    "val_acc": [
+      97.3708,
+      99.8187,
+      99.9093,
+      99.9093,
+      99.9093,
+      99.8187,
+      99.9093,
+      99.9093
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05
+    ],
+    "epoch_sec": [
+      91.73,
+      92.38,
+      92.02,
+      92.47,
+      92.25,
+      92.38,
+      92.39,
+      92.8
+    ]
+  }
+}

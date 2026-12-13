@@ -1,0 +1,100 @@
+{
+  "done": true,
+  "protocol": "protocol_o",
+  "model": "resnet50_matched",
+  "seed": 42,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_o.csv"
+  },
+  "counts": {
+    "train": 5637,
+    "val": 996,
+    "test": 715
+  },
+  "total_params": 23512130,
+  "trainable_params": 23512130,
+  "updated_params_best": 23512130,
+  "ckpt_size_mib": 90.0,
+  "best_epoch": 2,
+  "best_val_acc": 99.7992,
+  "test_acc": 99.7203,
+  "test_fp": 0,
+  "test_fn": 2,
+  "wall_sec": 794.12,
+  "peak_vram_mb": 2959.0,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "train_loss": [
+      0.087149,
+      0.031216,
+      0.031631,
+      0.016399,
+      0.026177,
+      0.02333,
+      0.016299
+    ],
+    "train_acc": [
+      96.3811,
+      98.9533,
+      98.9001,
+      99.4678,
+      99.0775,
+      99.184,
+      99.4323
+    ],
+    "val_loss": [
+      0.028223,
+      0.01213,
+      0.011415,
+      0.008695,
+      0.017455,
+      0.007778,
+      0.009196
+    ],
+    "val_acc": [
+      98.5944,
+      99.7992,
+      99.6988,
+      99.5984,
+      99.498,
+      99.6988,
+      99.7992
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05
+    ],
+    "epoch_sec": [
+      109.45,
+      106.33,
+      106.32,
+      106.05,
+      106.5,
+      125.41,
+      133.74
+    ]
+  }
+}

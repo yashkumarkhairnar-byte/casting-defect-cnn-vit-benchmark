@@ -1,0 +1,107 @@
+{
+  "done": true,
+  "protocol": "protocol_g",
+  "model": "cnn_vit",
+  "seed": 42,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 16,
+    "accum_steps": 2,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_g.csv"
+  },
+  "counts": {
+    "train": 5142,
+    "val": 1103,
+    "test": 1103
+  },
+  "total_params": 21909826,
+  "trainable_params": 21909826,
+  "updated_params_best": 21909826,
+  "ckpt_size_mib": 83.8002,
+  "best_epoch": 3,
+  "best_val_acc": 99.9093,
+  "test_acc": 99.9093,
+  "test_fp": 0,
+  "test_fn": 1,
+  "wall_sec": 946.09,
+  "peak_vram_mb": 2112.6,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "train_loss": [
+      0.187406,
+      0.048407,
+      0.04033,
+      0.035332,
+      0.044948,
+      0.032897,
+      0.024057,
+      0.022372
+    ],
+    "train_acc": [
+      91.8514,
+      98.4442,
+      98.9109,
+      99.0082,
+      98.4247,
+      99.0665,
+      99.261,
+      99.436
+    ],
+    "val_loss": [
+      0.020645,
+      0.055412,
+      0.009754,
+      0.004364,
+      0.00684,
+      0.005662,
+      0.006933,
+      0.003125
+    ],
+    "val_acc": [
+      99.2747,
+      98.9121,
+      99.9093,
+      99.9093,
+      99.9093,
+      99.9093,
+      99.9093,
+      99.9093
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05
+    ],
+    "epoch_sec": [
+      118.0,
+      118.19,
+      118.3,
+      118.27,
+      118.53,
+      118.41,
+      118.17,
+      117.98
+    ]
+  }
+}

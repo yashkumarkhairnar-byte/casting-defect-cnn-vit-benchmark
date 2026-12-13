@@ -1,0 +1,75 @@
+{
+  "protocol": "hss_iad_supervised",
+  "model": "ablation_a",
+  "seed": 43,
+  "scope": "ImageNet-1K ResNet-50 conv1..layer3 fine-tuned + GAP + MLP(1024->256->2)",
+  "best_epoch": 9,
+  "audit_best_checkpoint": {
+    "total_params": 8806210,
+    "trainable_params": 8806210,
+    "updated_params": 8806210,
+    "trainable_tensors": 133,
+    "updated_tensors": 133,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 262144,
+        "requires_grad": true,
+        "max_abs_diff": 0.015113509260118008,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.008687779307365417,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.012445591390132904,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0036919396370649338,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 8806210,
+    "trainable_params": 8806210,
+    "updated_params": 8806210,
+    "trainable_tensors": 133,
+    "updated_tensors": 133,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 262144,
+        "requires_grad": true,
+        "max_abs_diff": 0.016549689695239067,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.01037669274955988,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.013787966221570969,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0034102462232112885,
+        "updated": true
+      }
+    }
+  }
+}

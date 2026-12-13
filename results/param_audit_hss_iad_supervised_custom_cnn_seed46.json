@@ -1,0 +1,75 @@
+{
+  "protocol": "hss_iad_supervised",
+  "model": "custom_cnn",
+  "seed": 46,
+  "scope": "All layers trained from scratch",
+  "best_epoch": 1,
+  "audit_best_checkpoint": {
+    "total_params": 51475010,
+    "trainable_params": 51475010,
+    "updated_params": 51475010,
+    "trainable_tensors": 10,
+    "updated_tensors": 10,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.1.weight": {
+        "numel": 51380224,
+        "requires_grad": true,
+        "max_abs_diff": 0.0037334978114813566,
+        "updated": true
+      },
+      "classifier.1.bias": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.0010913750156760216,
+        "updated": true
+      },
+      "classifier.4.weight": {
+        "numel": 1024,
+        "requires_grad": true,
+        "max_abs_diff": 0.001103367656469345,
+        "updated": true
+      },
+      "classifier.4.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.00013297796249389648,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 51475010,
+    "trainable_params": 51475010,
+    "updated_params": 51475010,
+    "trainable_tensors": 10,
+    "updated_tensors": 10,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.1.weight": {
+        "numel": 51380224,
+        "requires_grad": true,
+        "max_abs_diff": 0.01804378256201744,
+        "updated": true
+      },
+      "classifier.1.bias": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.0017606101464480162,
+        "updated": true
+      },
+      "classifier.4.weight": {
+        "numel": 1024,
+        "requires_grad": true,
+        "max_abs_diff": 0.0022595361806452274,
+        "updated": true
+      },
+      "classifier.4.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0002733450382947922,
+        "updated": true
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "done": true,
+  "protocol": "protocol_o",
+  "model": "rf_hog",
+  "seed": 42,
+  "train_pool": "train",
+  "n_train": 5637,
+  "n_test": 715,
+  "test_acc": 96.0839,
+  "train_sec": 4.07,
+  "ckpt_size_mib": 13.9896,
+  "latency_cpu": {
+    "n_images": 715,
+    "repeats": 3,
+    "median_ms": 42.0612,
+    "iqr_ms": 12.0895,
+    "mean_ms": 44.597,
+    "per_repeat_median_ms": [
+      41.9733,
+      43.2597,
+      41.4534
+    ],
+    "per_repeat_iqr_ms": [
+      12.0578,
+      14.8641,
+      8.9653
+    ],
+    "per_repeat_mean_ms": [
+      44.4984,
+      46.1157,
+      43.177
+    ],
+    "includes_hog_extraction": true,
+    "device": "cpu"
+  }
+}

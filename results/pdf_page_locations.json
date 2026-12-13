@@ -1,0 +1,354 @@
+{
+  "hl": {
+    "Abstract:": [
+      1
+    ],
+    "1. Introduction": [
+      2
+    ],
+    "1.1 Related Work": [
+      4
+    ],
+    "1.2 Research Gaps": [
+      4
+    ],
+    "2. Dataset and System Architecture": [
+      5
+    ],
+    "2.1 Casting Defect Detection Dataset": [
+      5
+    ],
+    "2.2 System Architecture Overview": [
+      6
+    ],
+    "2.3 Data Partitioning": [
+      7
+    ],
+    "3. Machine Learning Models": [
+      8
+    ],
+    "3.1 Support Vector Machine": [
+      9
+    ],
+    "3.4 ResNet-50": [
+      10
+    ],
+    "3.7 VGG-16": [
+      10
+    ],
+    "3.8 Training Protocol": [
+      10
+    ],
+    "3.9 CNN": [
+      11
+    ],
+    "3.10 Model Evaluation": [
+      12
+    ],
+    "3.11 Explainability": [
+      13
+    ],
+    "4. Results and Discussion": [
+      14
+    ],
+    "4.1 Performance": [
+      14
+    ],
+    "4.2 Analysis of Model": [
+      16
+    ],
+    "4.3 Uncertainty and Statistical": [
+      21
+    ],
+    "4.4 Computational Cost": [
+      23
+    ],
+    "4.5 Error Analysis": [
+      27
+    ],
+    "4.6 Qualitative Saliency": [
+      30
+    ],
+    "4.7 Deployment Considerations": [
+      31
+    ],
+    "4.8 Contextual Comparison": [
+      32
+    ],
+    "4.9 Leakage Audit": [
+      34
+    ],
+    "4.10 Limitations": [
+      41
+    ],
+    "5. Conclusion": [
+      42
+    ],
+    "Data and code availability": [
+      43
+    ],
+    "References": [
+      44
+    ],
+    "Figure 1.": [
+      7
+    ],
+    "Figure 2.": [
+      12
+    ],
+    "Figure 3.": [
+      15
+    ],
+    "Figure 4.": [
+      18
+    ],
+    "Figure 5.": [
+      19
+    ],
+    "Figure 6.": [
+      20
+    ],
+    "Figure 7.": [
+      21
+    ],
+    "Figure 8.": [
+      25
+    ],
+    "Figure 9.": [
+      27
+    ],
+    "Figure 10.": [
+      29
+    ],
+    "Figure 11.": [
+      30
+    ],
+    "Figure 12.": [
+      31
+    ],
+    "Figure 13.": [
+      35
+    ],
+    "Figure 14.": [
+      38
+    ],
+    "Figure 15.": [
+      39
+    ],
+    "Figure 16.": [
+      41
+    ],
+    "Table 1.": [
+      15
+    ],
+    "Table 2.": [
+      17
+    ],
+    "Table 3.": [
+      21
+    ],
+    "Table 4.": [
+      22
+    ],
+    "Table 5.": [
+      24
+    ],
+    "Table 6.": [
+      25
+    ],
+    "Table 7.": [
+      27
+    ],
+    "Table 8.": [
+      32
+    ],
+    "Table 9.": [
+      33
+    ],
+    "Table 10.": [
+      37
+    ],
+    "Table 11.": [
+      38
+    ],
+    "Table 12.": [
+      40
+    ]
+  },
+  "clean": {
+    "Abstract:": [
+      1
+    ],
+    "1. Introduction": [
+      2
+    ],
+    "1.1 Related Work": [
+      4
+    ],
+    "1.2 Research Gaps": [
+      4
+    ],
+    "2. Dataset and System Architecture": [
+      5
+    ],
+    "2.1 Casting Defect Detection Dataset": [
+      5
+    ],
+    "2.2 System Architecture Overview": [
+      6
+    ],
+    "2.3 Data Partitioning": [
+      7
+    ],
+    "3. Machine Learning Models": [
+      8
+    ],
+    "3.1 Support Vector Machine": [
+      9
+    ],
+    "3.4 ResNet-50": [
+      10
+    ],
+    "3.7 VGG-16": [
+      10
+    ],
+    "3.8 Training Protocol": [
+      10
+    ],
+    "3.9 CNN": [
+      11
+    ],
+    "3.10 Model Evaluation": [
+      12
+    ],
+    "3.11 Explainability": [
+      13
+    ],
+    "4. Results and Discussion": [
+      14
+    ],
+    "4.1 Performance": [
+      14
+    ],
+    "4.2 Analysis of Model": [
+      16
+    ],
+    "4.3 Uncertainty and Statistical": [
+      21
+    ],
+    "4.4 Computational Cost": [
+      23
+    ],
+    "4.5 Error Analysis": [
+      27
+    ],
+    "4.6 Qualitative Saliency": [
+      30
+    ],
+    "4.7 Deployment Considerations": [
+      31
+    ],
+    "4.8 Contextual Comparison": [
+      32
+    ],
+    "4.9 Leakage Audit": [
+      34
+    ],
+    "4.10 Limitations": [
+      41
+    ],
+    "5. Conclusion": [
+      42
+    ],
+    "Data and code availability": [
+      43
+    ],
+    "References": [
+      44
+    ],
+    "Figure 1.": [
+      7
+    ],
+    "Figure 2.": [
+      12
+    ],
+    "Figure 3.": [
+      15
+    ],
+    "Figure 4.": [
+      18
+    ],
+    "Figure 5.": [
+      19
+    ],
+    "Figure 6.": [
+      20
+    ],
+    "Figure 7.": [
+      21
+    ],
+    "Figure 8.": [
+      25
+    ],
+    "Figure 9.": [
+      27
+    ],
+    "Figure 10.": [
+      29
+    ],
+    "Figure 11.": [
+      30
+    ],
+    "Figure 12.": [
+      31
+    ],
+    "Figure 13.": [
+      35
+    ],
+    "Figure 14.": [
+      38
+    ],
+    "Figure 15.": [
+      39
+    ],
+    "Figure 16.": [
+      41
+    ],
+    "Table 1.": [
+      15
+    ],
+    "Table 2.": [
+      17
+    ],
+    "Table 3.": [
+      21
+    ],
+    "Table 4.": [
+      22
+    ],
+    "Table 5.": [
+      24
+    ],
+    "Table 6.": [
+      25
+    ],
+    "Table 7.": [
+      27
+    ],
+    "Table 8.": [
+      32
+    ],
+    "Table 9.": [
+      33
+    ],
+    "Table 10.": [
+      37
+    ],
+    "Table 11.": [
+      38
+    ],
+    "Table 12.": [
+      40
+    ]
+  }
+}

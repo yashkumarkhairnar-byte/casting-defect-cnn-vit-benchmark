@@ -1,0 +1,107 @@
+{
+  "done": true,
+  "protocol": "protocol_g",
+  "model": "ablation_a",
+  "seed": 42,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_g.csv"
+  },
+  "counts": {
+    "train": 5142,
+    "val": 1103,
+    "test": 1103
+  },
+  "total_params": 8806210,
+  "trainable_params": 8806210,
+  "updated_params_best": 8806210,
+  "ckpt_size_mib": 33.7962,
+  "best_epoch": 3,
+  "best_val_acc": 100.0,
+  "test_acc": 100.0,
+  "test_fp": 0,
+  "test_fn": 0,
+  "wall_sec": 643.86,
+  "peak_vram_mb": 2660.1,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "train_loss": [
+      0.245031,
+      0.027948,
+      0.032101,
+      0.021895,
+      0.016953,
+      0.016973,
+      0.015686,
+      0.014977
+    ],
+    "train_acc": [
+      90.3151,
+      99.3388,
+      98.872,
+      99.3582,
+      99.3971,
+      99.3971,
+      99.4944,
+      99.436
+    ],
+    "val_loss": [
+      0.077,
+      0.006315,
+      0.00404,
+      0.005015,
+      0.003705,
+      0.002447,
+      0.004308,
+      0.005202
+    ],
+    "val_acc": [
+      97.4615,
+      99.8187,
+      100.0,
+      99.9093,
+      99.9093,
+      100.0,
+      99.9093,
+      100.0
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05
+    ],
+    "epoch_sec": [
+      81.53,
+      81.31,
+      80.08,
+      80.7,
+      79.97,
+      80.0,
+      80.19,
+      79.88
+    ]
+  }
+}

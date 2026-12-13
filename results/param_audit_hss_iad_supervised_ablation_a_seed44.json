@@ -1,0 +1,75 @@
+{
+  "protocol": "hss_iad_supervised",
+  "model": "ablation_a",
+  "seed": 44,
+  "scope": "ImageNet-1K ResNet-50 conv1..layer3 fine-tuned + GAP + MLP(1024->256->2)",
+  "best_epoch": 1,
+  "audit_best_checkpoint": {
+    "total_params": 8806210,
+    "trainable_params": 8806210,
+    "updated_params": 8806210,
+    "trainable_tensors": 133,
+    "updated_tensors": 133,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 262144,
+        "requires_grad": true,
+        "max_abs_diff": 0.004676737356930971,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.004058174788951874,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.004397119395434856,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0033363234251737595,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 8806210,
+    "trainable_params": 8806210,
+    "updated_params": 8806210,
+    "trainable_tensors": 133,
+    "updated_tensors": 133,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 262144,
+        "requires_grad": true,
+        "max_abs_diff": 0.013510630466043949,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.006568367592990398,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.010235832072794437,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0036209560930728912,
+        "updated": true
+      }
+    }
+  }
+}

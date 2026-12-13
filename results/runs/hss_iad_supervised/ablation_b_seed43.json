@@ -1,0 +1,93 @@
+{
+  "done": true,
+  "protocol": "hss_iad_supervised",
+  "model": "ablation_b",
+  "seed": 43,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\external_data\\HSS-IAD_Casting",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\hss_iad_casting_supervised.csv"
+  },
+  "counts": {
+    "train": 1309,
+    "val": 437,
+    "test": 437
+  },
+  "total_params": 9199938,
+  "trainable_params": 9199938,
+  "updated_params_best": 9199938,
+  "ckpt_size_mib": 35.2989,
+  "best_epoch": 1,
+  "best_val_acc": 95.6522,
+  "test_acc": 95.6522,
+  "test_fp": 0,
+  "test_fn": 19,
+  "wall_sec": 244.53,
+  "peak_vram_mb": 2689.9,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "train_loss": [
+      0.329568,
+      0.109778,
+      0.089326,
+      0.085802,
+      0.077361,
+      0.070227
+    ],
+    "train_acc": [
+      93.0481,
+      95.9511,
+      95.9511,
+      95.9511,
+      95.9511,
+      95.9511
+    ],
+    "val_loss": [
+      0.233399,
+      0.102957,
+      0.139877,
+      0.081916,
+      0.079688,
+      0.102934
+    ],
+    "val_acc": [
+      95.6522,
+      95.6522,
+      95.6522,
+      95.6522,
+      95.6522,
+      95.6522
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05
+    ],
+    "epoch_sec": [
+      40.82,
+      40.87,
+      40.45,
+      40.92,
+      40.81,
+      40.53
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "protocol": "hss_iad_supervised",
+  "model": "ablation_a",
+  "seed": 42,
+  "scope": "ImageNet-1K ResNet-50 conv1..layer3 fine-tuned + GAP + MLP(1024->256->2)",
+  "best_epoch": 1,
+  "audit_best_checkpoint": {
+    "total_params": 8806210,
+    "trainable_params": 8806210,
+    "updated_params": 8806210,
+    "trainable_tensors": 133,
+    "updated_tensors": 133,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 262144,
+        "requires_grad": true,
+        "max_abs_diff": 0.004629781935364008,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.004164841026067734,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.004381462931632996,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0033022724092006683,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 8806210,
+    "trainable_params": 8806210,
+    "updated_params": 8806210,
+    "trainable_tensors": 133,
+    "updated_tensors": 133,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 262144,
+        "requires_grad": true,
+        "max_abs_diff": 0.01305418275296688,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 256,
+        "requires_grad": true,
+        "max_abs_diff": 0.008265906944870949,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 512,
+        "requires_grad": true,
+        "max_abs_diff": 0.0113893523812294,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0034075062721967697,
+        "updated": true
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "done": true,
+  "protocol": "protocol_g",
+  "model": "cnn_vit",
+  "seed": 45,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 16,
+    "accum_steps": 2,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_g.csv"
+  },
+  "counts": {
+    "train": 5142,
+    "val": 1103,
+    "test": 1103
+  },
+  "total_params": 21909826,
+  "trainable_params": 21909826,
+  "updated_params_best": 21909826,
+  "ckpt_size_mib": 83.8002,
+  "best_epoch": 1,
+  "best_val_acc": 99.9093,
+  "test_acc": 100.0,
+  "test_fp": 0,
+  "test_fn": 0,
+  "wall_sec": 766.19,
+  "peak_vram_mb": 2112.6,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "train_loss": [
+      0.166471,
+      0.055255,
+      0.043806,
+      0.043228,
+      0.036508,
+      0.02986
+    ],
+    "train_acc": [
+      93.0377,
+      98.5414,
+      98.8526,
+      98.872,
+      99.0471,
+      99.1832
+    ],
+    "val_loss": [
+      0.01076,
+      0.065223,
+      0.006416,
+      0.008692,
+      0.006415,
+      0.004562
+    ],
+    "val_acc": [
+      99.9093,
+      97.7335,
+      99.9093,
+      99.9093,
+      99.9093,
+      99.9093
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05
+    ],
+    "epoch_sec": [
+      116.87,
+      118.0,
+      117.85,
+      127.5,
+      146.03,
+      139.82
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "protocol": "protocol_o",
+  "model": "ablation_b",
+  "seed": 43,
+  "conditions": {
+    "clean": {
+      "accuracy": 99.8601,
+      "fp": 0,
+      "fn": 1
+    },
+    "gauss_noise_0.02": {
+      "accuracy": 93.5664,
+      "fp": 0,
+      "fn": 46
+    },
+    "gauss_noise_0.05": {
+      "accuracy": 59.5804,
+      "fp": 0,
+      "fn": 289
+    },
+    "gauss_noise_0.10": {
+      "accuracy": 39.8601,
+      "fp": 0,
+      "fn": 430
+    },
+    "gauss_blur_k3": {
+      "accuracy": 99.8601,
+      "fp": 0,
+      "fn": 1
+    },
+    "gauss_blur_k5": {
+      "accuracy": 99.7203,
+      "fp": 0,
+      "fn": 2
+    },
+    "brightness_0.7": {
+      "accuracy": 99.5804,
+      "fp": 2,
+      "fn": 1
+    },
+    "brightness_1.3": {
+      "accuracy": 98.3217,
+      "fp": 0,
+      "fn": 12
+    },
+    "contrast_0.7": {
+      "accuracy": 99.5804,
+      "fp": 0,
+      "fn": 3
+    },
+    "contrast_1.3": {
+      "accuracy": 98.6014,
+      "fp": 10,
+      "fn": 0
+    },
+    "rotate_+15": {
+      "accuracy": 99.5804,
+      "fp": 0,
+      "fn": 3
+    },
+    "rotate_-15": {
+      "accuracy": 99.7203,
+      "fp": 0,
+      "fn": 2
+    },
+    "jpeg_q50": {
+      "accuracy": 99.7203,
+      "fp": 1,
+      "fn": 1
+    },
+    "jpeg_q20": {
+      "accuracy": 82.6573,
+      "fp": 124,
+      "fn": 0
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "protocol": "protocol_o",
+  "model": "vgg16",
+  "seed": 46,
+  "scope": "ImageNet-1K; features frozen; classifier (FC layers) fine-tuned",
+  "best_epoch": 9,
+  "audit_best_checkpoint": {
+    "total_params": 134268738,
+    "trainable_params": 119554050,
+    "updated_params": 119554050,
+    "trainable_tensors": 6,
+    "updated_tensors": 6,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 102760448,
+        "requires_grad": true,
+        "max_abs_diff": 0.02524598129093647,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 4096,
+        "requires_grad": true,
+        "max_abs_diff": 0.003693055361509323,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 16777216,
+        "requires_grad": true,
+        "max_abs_diff": 0.02498953975737095,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 4096,
+        "requires_grad": true,
+        "max_abs_diff": 0.008853241801261902,
+        "updated": true
+      },
+      "classifier.6.weight": {
+        "numel": 8192,
+        "requires_grad": true,
+        "max_abs_diff": 0.007840760052204132,
+        "updated": true
+      },
+      "classifier.6.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.000828091986477375,
+        "updated": true
+      }
+    }
+  },
+  "audit_final_epoch": {
+    "total_params": 134268738,
+    "trainable_params": 119554050,
+    "updated_params": 119554050,
+    "trainable_tensors": 6,
+    "updated_tensors": 6,
+    "all_trainable_updated": true,
+    "sample_module_checks": {
+      "classifier.0.weight": {
+        "numel": 102760448,
+        "requires_grad": true,
+        "max_abs_diff": 0.02666481025516987,
+        "updated": true
+      },
+      "classifier.0.bias": {
+        "numel": 4096,
+        "requires_grad": true,
+        "max_abs_diff": 0.003959566354751587,
+        "updated": true
+      },
+      "classifier.3.weight": {
+        "numel": 16777216,
+        "requires_grad": true,
+        "max_abs_diff": 0.025666899979114532,
+        "updated": true
+      },
+      "classifier.3.bias": {
+        "numel": 4096,
+        "requires_grad": true,
+        "max_abs_diff": 0.008854791522026062,
+        "updated": true
+      },
+      "classifier.6.weight": {
+        "numel": 8192,
+        "requires_grad": true,
+        "max_abs_diff": 0.008352577686309814,
+        "updated": true
+      },
+      "classifier.6.bias": {
+        "numel": 2,
+        "requires_grad": true,
+        "max_abs_diff": 0.0008651437237858772,
+        "updated": true
+      }
+    }
+  }
+}

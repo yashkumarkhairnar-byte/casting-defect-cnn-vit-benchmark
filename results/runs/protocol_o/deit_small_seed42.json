@@ -1,0 +1,107 @@
+{
+  "done": true,
+  "protocol": "protocol_o",
+  "model": "deit_small",
+  "seed": 42,
+  "config": {
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "epochs_max": 15,
+    "patience": 5,
+    "effective_batch": 32,
+    "micro_batch": 32,
+    "accum_steps": 1,
+    "precision": "fp32",
+    "scheduler": "CosineAnnealingLR(T_max=15)",
+    "data_root": "D:\\College\\Research paper (Y-)\\CASTING\\ml model\\archive",
+    "manifest_path": "D:\\College\\Research paper (Y-)\\CASTING\\revision_v12\\splits\\protocol_o.csv"
+  },
+  "counts": {
+    "train": 5637,
+    "val": 996,
+    "test": 715
+  },
+  "total_params": 21666434,
+  "trainable_params": 21666434,
+  "updated_params_best": 21666434,
+  "ckpt_size_mib": 82.7087,
+  "best_epoch": 3,
+  "best_val_acc": 99.7992,
+  "test_acc": 99.7203,
+  "test_fp": 0,
+  "test_fn": 2,
+  "wall_sec": 787.38,
+  "peak_vram_mb": 2127.8,
+  "history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "train_loss": [
+      0.111953,
+      0.067438,
+      0.032125,
+      0.020968,
+      0.017967,
+      0.016425,
+      0.0158,
+      0.01461
+    ],
+    "train_acc": [
+      95.8311,
+      97.8002,
+      98.9533,
+      99.4855,
+      99.4146,
+      99.3968,
+      99.4501,
+      99.4501
+    ],
+    "val_loss": [
+      0.014562,
+      0.023531,
+      0.009541,
+      0.008474,
+      0.017216,
+      0.007474,
+      0.009653,
+      0.009549
+    ],
+    "val_acc": [
+      99.6988,
+      99.2972,
+      99.7992,
+      99.7992,
+      99.3976,
+      99.7992,
+      99.7992,
+      99.7992
+    ],
+    "lr": [
+      9.890738003669029e-05,
+      9.567727288213005e-05,
+      9.045084971874738e-05,
+      8.345653031794292e-05,
+      7.500000000000001e-05,
+      6.545084971874738e-05,
+      5.522642316338269e-05,
+      4.4773576836617344e-05
+    ],
+    "epoch_sec": [
+      98.08,
+      98.33,
+      98.63,
+      98.5,
+      98.25,
+      98.44,
+      98.17,
+      98.74
+    ]
+  }
+}

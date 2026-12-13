@@ -1,0 +1,13 @@
+{
+  "done": true,
+  "protocol": "protocol_g",
+  "model": "rf_hog",
+  "seed": 46,
+  "train_pool": "train",
+  "n_train": 5142,
+  "n_test": 1103,
+  "test_acc": 93.291,
+  "train_sec": 3.72,
+  "ckpt_size_mib": 13.3202,
+  "latency_cpu": null
+}
